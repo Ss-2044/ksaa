@@ -1,0 +1,49 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;height:100%}
+  body{background:var(--night);position:relative;width:960px;height:288px;overflow:hidden}
+  svg{position:absolute;inset:0}
+  .slab{fill:var(--deep-navy)}
+  .brand{fill:var(--brand-blue)}
+  .light{fill:var(--blue-light)}
+  .dot{fill:var(--logo-white)}
+  .blk{rx:var(--radius-md)}
+  .name{position:absolute;left:40px;bottom:68px;max-width:440px;font-family:"Montserrat",Arial,sans-serif;font-weight:800;font-size:72px;line-height:.92;color:var(--ink);letter-spacing:-.01em}
+  .tag{position:absolute;left:40px;bottom:36px;max-width:440px;font-family:"Cairo",Tahoma,sans-serif;font-size:14px;color:var(--ink-muted);direction:rtl;text-align:left}
+</style></head>
+<body>
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+  <!-- blocks: deep-navy slab 200×288, brand-blue 300×176 bleeding off top-right, blue-light 136×120, deep-navy-on-light satellite; corners radius-md
+       arrangement: one tall slab with satellites, the brand-blue block bleeding off the top and right edges
+       pattern: halftone dots on a space-3 (24px) staggered grid growing along a diagonal band — the screen behind the original Neo Capta logo
+       scales: space-3 pitch, radius-md corners, dot radius 1.5–7px -->
+  <rect class="slab blk" x="520" y="0" width="200" height="288"/>
+  <rect class="brand blk" x="680" y="-24" width="304" height="176"/>
+  <rect class="light blk" x="560" y="184" width="136" height="120"/>
+  <rect class="slab blk" x="760" y="200" width="160" height="112"/>
+  <g id="dots"></g>
+</svg>
+<div class="name">Neo Capta</div>
+<div class="tag">فكرتك. تأثيرنا. · تسويق • إعلان • محتوى</div>
+<script>
+  // Halftone band over the brand-blue block: dot size follows a diagonal band (about 40 units).
+  const g = document.getElementById('dots');
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let row = 0; row < 6; row++) {
+    for (let col = 0; col < 12; col++) {
+      const x = 700 + col * 24 + (row % 2 ? 12 : 0);
+      const y = 12 + row * 24;
+      if (x > 972 || y > 140) continue;
+      const d = (x - 700) * 0.5 + y - 150;
+      const k = Math.exp(-(d * d) / (2 * 60 * 60));
+      if (k < 0.12) continue;
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', (1.5 + 5.5 * k).toFixed(1));
+      c.setAttribute('class', 'dot');
+      g.appendChild(c);
+    }
+  }
+</script>
+</body></html>

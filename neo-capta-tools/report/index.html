@@ -1,0 +1,249 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.mr{direction:rtl;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.mr-head h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.mr-head p{margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);max-width:70ch}
+.mr-take{font-size:var(--cds-font-size-heading);color:var(--color-fg)!important;line-height:1.6}
+.mr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md);margin:var(--cds-gap-lg) 0}
+.mr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.mr-card h3{margin:0;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.mr-val{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;white-space:nowrap}
+.mr-chg{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mr-chg.good{color:var(--color-ok)}.mr-chg.bad{color:var(--color-bad)}
+.mr-win{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.mr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.mr-card h2{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+.mr-sub{margin:0 0 var(--cds-gap-sm);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.mr-chart{position:relative;min-height:240px}
+.mr-chart svg{display:block;width:100%;height:240px;overflow:visible}
+.mr-chart text{font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary);font-family:var(--font-anthropic-sans)}
+.mr-chart .lab{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.mr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;opacity:0;transform:translate(50%,-110%)}
+.mr-bars{display:grid;gap:var(--cds-gap-sm);min-height:180px}
+.mr-row{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;align-items:center;gap:var(--cds-gap-sm)}
+.mr-row b{font-weight:var(--cds-font-weight-medium)}
+.mr-track{height:14px;border-radius:7px;background:var(--cds-chart-grid);overflow:hidden}
+.mr-fill{height:100%;border-radius:7px}
+.mr-row span{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mr-tablewrap{overflow-x:auto}
+.mr table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.mr th{text-align:right;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.mr td{padding:8px;border-bottom:1px solid var(--color-border-line)}
+.mr td.n,.mr th.n{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mr-notes ul{margin:0;padding-inline-start:1.2em}
+.mr-notes li{margin:var(--cds-gap-xs) 0}
+.mr-foot{margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+</style>
+
+<div class="mr" lang="ar" data-read>
+  <header class="mr-head" id="summary">
+    <h1>التقرير الشهري</h1>
+    <p>أداء حسابات العميل لشهر <b data-draw="month" data-source="kpi" data-field="value" data-where="metric=month">—</b>، مقارنة بشهر <b data-draw="prev" data-source="kpi" data-field="previous" data-where="metric=month">—</b>.</p>
+    <p class="mr-take">الوصول <span data-draw="reachDir">—</span> بنسبة <b data-draw="reachChg" data-source="kpi" data-field="change" data-where="metric=reach">—</b>، والمتابعين الجدد <span data-draw="folDir">—</span> بنسبة <b data-draw="folChg" data-source="kpi" data-field="change" data-where="metric=followers">—</b>.</p>
+  </header>
+
+  <section class="mr-kpis" id="kpis">
+    <div class="mr-card" id="kpi-reach"><h3>الوصول</h3><span class="mr-val dash-skeleton" data-draw="kv" data-metric="reach" data-source="kpi" data-field="value" data-where="metric=reach"></span><span class="mr-chg" data-draw="kc" data-metric="reach"></span><span class="mr-win">هذا الشهر · عدد الحسابات اللي شافت المحتوى</span></div>
+    <div class="mr-card" id="kpi-rate"><h3>معدل التفاعل</h3><span class="mr-val dash-skeleton" data-draw="kv" data-metric="rate" data-source="kpi" data-field="value" data-where="metric=rate"></span><span class="mr-chg" data-draw="kc" data-metric="rate"></span><span class="mr-win">التفاعلات ÷ الوصول</span></div>
+    <div class="mr-card" id="kpi-followers"><h3>متابعين جدد</h3><span class="mr-val dash-skeleton" data-draw="kv" data-metric="followers" data-source="kpi" data-field="value" data-where="metric=followers"></span><span class="mr-chg" data-draw="kc" data-metric="followers"></span><span class="mr-win">هذا الشهر · كل المنصات</span></div>
+    <div class="mr-card" id="kpi-posts"><h3>منشورات</h3><span class="mr-val dash-skeleton" data-draw="kv" data-metric="posts" data-source="kpi" data-field="value" data-where="metric=posts"></span><span class="mr-chg" data-draw="kc" data-metric="posts"></span><span class="mr-win">هذا الشهر · كل المنصات</span></div>
+  </section>
+
+  <section class="mr-grid">
+    <div class="mr-card" id="reach-trend">
+      <h2>الوصول خلال آخر 6 شهور</h2>
+      <p class="mr-sub">عدد الحسابات اللي شافت المحتوى كل شهر</p>
+      <div class="mr-chart" data-draw="trend" data-source="monthly"></div>
+    </div>
+    <div class="mr-card" id="rate-trend">
+      <h2>معدل التفاعل كل شهر</h2>
+      <p class="mr-sub">التفاعلات ÷ الوصول</p>
+      <div class="mr-chart" data-draw="rateChart" data-source="rate"></div>
+    </div>
+  </section>
+
+  <section class="mr-grid">
+    <div class="mr-card" id="platforms">
+      <h2>الوصول حسب المنصة</h2>
+      <p class="mr-sub">هذا الشهر</p>
+      <div class="mr-bars" data-draw="plat" data-source="platforms"></div>
+    </div>
+    <div class="mr-card" id="top-posts">
+      <h2>أفضل المنشورات هذا الشهر</h2>
+      <p class="mr-sub">مرتبة حسب الوصول</p>
+      <div class="mr-tablewrap">
+        <table data-source="posts" data-row-key="title">
+          <thead><tr><th data-field="title">المنشور</th><th data-field="platform">المنصة</th><th data-field="type">النوع</th><th class="n" data-field="reach">الوصول</th><th class="n" data-field="engagements">التفاعلات</th></tr></thead>
+          <tbody data-draw="posts"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mr-card mr-notes" id="notes">
+    <h2>ملاحظاتنا وخطة الشهر الجاي</h2>
+    <ul>
+      <li>محتوى الكواليس كان الأعلى وصولًا هذا الشهر: نزيده لمنشورين بالأسبوع.</li>
+      <li>تيك توك ثاني أكبر مصدر للوصول: نجرّب سلسلة فيديوهات قصيرة ثابتة كل خميس.</li>
+      <li>نختبر إعلانًا مدفوعًا صغيرًا على أفضل منشور، ونقيس تكلفة المتابع.</li>
+    </ul>
+  </section>
+  <p class="mr-foot">تقرير من Neo Capta · تسويق • إعلان • محتوى</p>
+</div>
+
+<script>
+const MONTHS = {'01':'يناير','02':'فبراير','03':'مارس','04':'أبريل','05':'مايو','06':'يونيو','07':'يوليو','08':'أغسطس','09':'سبتمبر','10':'أكتوبر','11':'نوفمبر','12':'ديسمبر'};
+window.mrMonth = (m) => MONTHS[String(m).slice(5, 7)] || String(m);
+window.mrNum = d3.format(',');
+window.mrPct = d3.format('.1%');
+
+dash.calc('kpi', {
+  inputs: ['monthly'],
+  title: 'المؤشرات الرئيسية',
+  description: 'آخر شهر مقابل الشهر اللي قبله؛ معدل التفاعل = التفاعلات ÷ الوصول؛ التغيير = (هذا الشهر − السابق) ÷ السابق',
+  fn: (monthly) => {
+    const rows = [...monthly].sort((a, b) => (a.month < b.month ? -1 : 1));
+    const cur = rows[rows.length - 1];
+    const prev = rows[rows.length - 2];
+    if (!cur || !prev) return [];
+    const n = (v) => Number(v);
+    const rate = (r) => n(r.engagements) / n(r.reach);
+    const row = (metric, value, previous) => ({ metric, value, previous, change: previous ? (value - previous) / previous : null });
+    return [
+      row('reach', n(cur.reach), n(prev.reach)),
+      row('rate', rate(cur), rate(prev)),
+      row('followers', n(cur.followers_gained), n(prev.followers_gained)),
+      row('posts', n(cur.posts), n(prev.posts)),
+      { metric: 'month', value: cur.month, previous: prev.month, change: null },
+    ];
+  },
+});
+
+dash.calc('rate', {
+  inputs: ['monthly'],
+  title: 'معدل التفاعل الشهري',
+  description: 'لكل شهر: التفاعلات ÷ الوصول',
+  fn: (monthly) => [...monthly].sort((a, b) => (a.month < b.month ? -1 : 1)).map((m) => ({ month: m.month, rate: Number(m.engagements) / Number(m.reach) })),
+});
+</script>
+
+<script>
+const kpiRow = (metric) => {
+  const k = dash.data('kpi');
+  return k.status === 'ok' ? k.data.find((r) => r.metric === metric) : null;
+};
+const fail = (el, st) => { el.classList.remove('dash-skeleton'); el.textContent = st === 'error' ? 'تعذّر التحميل' : '—'; };
+
+dash.draw('month', (el) => { const r = kpiRow('month'); el.textContent = r ? window.mrMonth(r.value) : '—'; });
+dash.draw('prev', (el) => { const r = kpiRow('month'); el.textContent = r ? window.mrMonth(r.previous) : '—'; });
+const dir = (metric) => (el) => { const r = kpiRow(metric); el.textContent = !r || r.change == null ? '—' : r.change >= 0 ? 'ارتفع' : 'انخفض'; };
+const chg = (metric) => (el) => { const r = kpiRow(metric); el.textContent = !r || r.change == null ? '—' : d3.format('.0%')(Math.abs(r.change)); };
+dash.draw('reachDir', dir('reach'));
+dash.draw('reachChg', chg('reach'));
+dash.draw('folDir', dir('followers'));
+dash.draw('folChg', chg('followers'));
+
+dash.draw('kv', (el) => {
+  const k = dash.data('kpi');
+  if (k.status !== 'ok') { if (k.status !== 'loading') fail(el, k.status); return; }
+  el.classList.remove('dash-skeleton');
+  const r = k.data.find((x) => x.metric === el.dataset.metric);
+  if (!r) { el.textContent = '—'; return; }
+  el.textContent = el.dataset.metric === 'rate' ? window.mrPct(r.value) : window.mrNum(r.value);
+});
+
+dash.draw('kc', (el) => {
+  const r = kpiRow(el.dataset.metric);
+  const m = kpiRow('month');
+  if (!r || r.change == null) { el.textContent = ''; return; }
+  const up = r.change >= 0;
+  el.className = 'mr-chg ' + (up ? 'good' : 'bad');
+  el.textContent = (up ? '▲ ' : '▼ ') + d3.format('.0%')(Math.abs(r.change)) + ' عن ' + (m ? window.mrMonth(m.previous) : 'الشهر الماضي');
+});
+
+function barChart(el, rows, key, fmt, color) {
+  const W = Math.max(el.clientWidth, 260), H = 240, m = { t: 26, r: 8, b: 28, l: 8 };
+  const months = rows.map((r) => r.month);
+  const x = d3.scaleBand().domain(months).range([W - m.r, m.l]).padding(0.28);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[key]) * 1.1]).range([H - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+  return { svg, x, y, W, H, m, months };
+}
+
+dash.draw('trend', (el) => {
+  const d = dash.data('monthly');
+  if (d.status !== 'ok') { if (d.status !== 'loading') fail(el, d.status); return; }
+  const rows = [...d.data].sort((a, b) => (a.month < b.month ? -1 : 1)).map((r) => ({ month: r.month, reach: Number(r.reach) }));
+  const { svg, x, y, H, m } = barChart(el, rows, 'reach');
+  svg.attr('aria-label', 'أعمدة الوصول الشهري لآخر ستة شهور');
+  svg.append('line').attr('x1', 0).attr('x2', '100%').attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+  const g = svg.selectAll('g.b').data(rows).join('g');
+  g.append('rect').attr('x', (r) => x(r.month)).attr('width', x.bandwidth()).attr('y', (r) => y(r.reach)).attr('height', (r) => y(0) - y(r.reach)).attr('rx', 4)
+    .style('fill', (r, i) => (i === rows.length - 1 ? dash.colors[0] : 'var(--cds-chart-muted)'));
+  g.append('text').attr('class', 'lab').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', (r) => y(r.reach) - 6).attr('text-anchor', 'middle').text((r) => d3.format('.3~s')(r.reach));
+  g.append('text').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => window.mrMonth(r.month));
+  const tip = document.createElement('div');
+  tip.className = 'mr-tip';
+  g.on('pointerenter', (ev, r) => { tip.textContent = window.mrMonth(r.month) + ': ' + window.mrNum(r.reach); tip.style.opacity = 1; tip.style.left = (x(r.month) + x.bandwidth() / 2) + 'px'; tip.style.top = y(r.reach) + 'px'; })
+   .on('pointerleave', () => { tip.style.opacity = 0; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('rateChart', (el) => {
+  const d = dash.data('rate');
+  if (d.status !== 'ok') { if (d.status !== 'loading') fail(el, d.status); return; }
+  const rows = d.data;
+  const W = Math.max(el.clientWidth, 260), H = 240, m = { t: 26, r: 24, b: 28, l: 24 };
+  const x = d3.scalePoint().domain(rows.map((r) => r.month)).range([W - m.r, m.l]);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.rate) * 1.25]).range([H - m.b, m.t]);
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'خط معدل التفاعل الشهري');
+  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)');
+  svg.append('path').datum(rows).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2.5).attr('d', d3.line().x((r) => x(r.month)).y((r) => y(r.rate)));
+  const g = svg.selectAll('g.p').data(rows).join('g');
+  g.append('circle').attr('cx', (r) => x(r.month)).attr('cy', (r) => y(r.rate)).attr('r', 4.5).style('fill', dash.colors[0]);
+  g.append('text').attr('class', 'lab').attr('x', (r) => x(r.month)).attr('y', (r) => y(r.rate) - 10).attr('text-anchor', 'middle').text((r) => window.mrPct(r.rate));
+  g.append('text').attr('x', (r) => x(r.month)).attr('y', H - 8).attr('text-anchor', 'middle').text((r) => window.mrMonth(r.month));
+  const tip = document.createElement('div');
+  tip.className = 'mr-tip';
+  g.on('pointerenter', (ev, r) => { tip.textContent = window.mrMonth(r.month) + ': ' + window.mrPct(r.rate); tip.style.opacity = 1; tip.style.left = x(r.month) + 'px'; tip.style.top = y(r.rate) + 'px'; })
+   .on('pointerleave', () => { tip.style.opacity = 0; });
+  el.replaceChildren(svg.node(), tip);
+});
+
+dash.draw('plat', (el) => {
+  const d = dash.data('platforms');
+  if (d.status !== 'ok') { if (d.status !== 'loading') fail(el, d.status); return; }
+  const rows = [...d.data].map((r) => ({ platform: r.platform, reach: Number(r.reach) })).sort((a, b) => b.reach - a.reach);
+  const max = d3.max(rows, (r) => r.reach) || 1;
+  el.replaceChildren(...rows.map((r, i) => {
+    const row = document.createElement('div'); row.className = 'mr-row';
+    const name = document.createElement('b'); name.textContent = r.platform;
+    const track = document.createElement('div'); track.className = 'mr-track';
+    const fill = document.createElement('div'); fill.className = 'mr-fill'; fill.style.width = (r.reach / max) * 100 + '%'; fill.style.background = i === 0 ? dash.colors[0] : 'var(--cds-chart-muted)';
+    track.append(fill);
+    const val = document.createElement('span'); val.textContent = window.mrNum(r.reach);
+    val.dataset.source = 'platforms'; val.dataset.field = 'reach'; val.dataset.where = 'platform=' + encodeURIComponent(r.platform);
+    row.append(name, track, val);
+    return row;
+  }));
+});
+
+dash.draw('posts', (el) => {
+  const d = dash.data('posts');
+  if (d.status !== 'ok') {
+    if (d.status !== 'loading') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = d.status === 'error' ? 'تعذّر التحميل' : '—'; tr.append(td); el.replaceChildren(tr); }
+    return;
+  }
+  const rows = [...d.data].sort((a, b) => Number(b.reach) - Number(a.reach));
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    [['title', ''], ['platform', ''], ['type', ''], ['reach', 'n'], ['engagements', 'n']].forEach(([k, cls]) => {
+      const td = document.createElement('td'); if (cls) td.className = cls;
+      td.textContent = cls ? window.mrNum(Number(r[k])) : r[k];
+      tr.append(td);
+    });
+    return tr;
+  }));
+});
+</script>
