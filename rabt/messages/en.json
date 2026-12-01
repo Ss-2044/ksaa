@@ -1,0 +1,6 @@
+{
+  "common": {
+    "toggleTheme": "Toggle dark mode",
+    "dbOk": "Database connected — {count} payments"
+  }
+}

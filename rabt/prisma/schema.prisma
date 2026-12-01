@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────── Enums ─────────────
+
+enum Role {
+  OWNER
+  ADMIN
+  DEVELOPER
+  VIEWER
+}
+
+enum GatewayProvider {
+  MOYASAR
+  HYPERPAY
+  TAP
+  GEIDEA
+}
+
+enum GatewayStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+}
+
+enum PaymentMethod {
+  MADA
+  VISA
+  MASTERCARD
+  APPLE_PAY
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum AttemptStatus {
+  SUCCEEDED
+  FAILED
+  PENDING
+}
+
+enum RoutingStrategy {
+  LOWEST_FEE // الأقل عمولة
+  HIGHEST_SUCCESS // الأعلى نجاحاً
+  FIXED // بوابة محددة
+}
+
+enum ApiKeyMode {
+  TEST
+  LIVE
+}
+
+enum SettlementStatus {
+  PENDING
+  SETTLED
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CLOSED
+}
+
+// ───────────── Users & merchants ─────────────
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String?
+  passwordHash String
+  locale       String       @default("ar")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  memberships  Membership[]
+  auditLogs    AuditLog[]
+}
+
+model Merchant {
+  id                 String              @id @default(cuid())
+  name               String
+  legalName          String?
+  commercialRegister String? // السجل التجاري
+  vatNumber          String?
+  website            String?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  memberships        Membership[]
+  gateways           GatewayConnection[]
+  routingRules       RoutingRule[]
+  payments           Payment[]
+  apiKeys            ApiKey[]
+  webhookEndpoints   WebhookEndpoint[]
+  settlements        Settlement[]
+  auditLogs          AuditLog[]
+}
+
+model Membership {
+  id         String   @id @default(cuid())
+  userId     String
+  merchantId String
+  role       Role     @default(VIEWER)
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  merchant   Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, merchantId])
+}
+
+// ───────────── Gateways & fees ─────────────
+
+/// Merchant's connection to one gateway. Credentials are AES-256-GCM encrypted (never plaintext).
+model GatewayConnection {
+  id                   String          @id @default(cuid())
+  merchantId           String
+  provider             GatewayProvider
+  status               GatewayStatus   @default(DISCONNECTED)
+  /// Encrypted JSON blob of API keys: "iv:tag:ciphertext" (base64)
+  encryptedCredentials String?
+  /// Last 4 chars of the public key, for display only
+  credentialHint       String?
+  sandbox              Boolean         @default(true)
+  lastCheckedAt        DateTime?
+  lastError            String?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+  merchant             Merchant        @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@unique([merchantId, provider])
+}
+
+/// Fee schedule per gateway & method. Platform-wide default when merchantId is null.
+model FeeSchedule {
+  id         String          @id @default(cuid())
+  merchantId String?
+  provider   GatewayProvider
+  method     PaymentMethod
+  /// Percentage in basis points (1% = 100)
+  percentBps Int
+  /// Fixed fee in halalas
+  fixedFee   Int             @default(0)
+  /// Optional cap in halalas (e.g. mada caps)
+  capFee     Int?
+
+  @@unique([merchantId, provider, method])
+}
+
+// ───────────── Routing ─────────────
+
+model RoutingRule {
+  id         String            @id @default(cuid())
+  merchantId String
+  name       String
+  /// Lower number = evaluated first
+  priority   Int
+  enabled    Boolean           @default(true)
+  /// Conditions: { methods?: PaymentMethod[], minAmount?: number, maxAmount?: number, currency?: string }
+  conditions Json              @default("{}")
+  strategy   RoutingStrategy
+  /// Used when strategy = FIXED
+  gateway    GatewayProvider?
+  /// Ordered fallback gateways for automatic failover
+  fallbacks  GatewayProvider[]
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  merchant   Merchant          @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, priority])
+}
+
+// ───────────── Payments ─────────────
+
+model Payment {
+  id               String           @id @default(cuid())
+  merchantId       String
+  /// Amount in halalas (1 SAR = 100 halalas)
+  amount           Int
+  currency         String           @default("SAR")
+  method           PaymentMethod
+  status           PaymentStatus    @default(PENDING)
+  /// Gateway that ultimately handled the payment
+  gateway          GatewayProvider?
+  gatewayPaymentId String?
+  /// Fee charged by the gateway, in halalas
+  fee              Int              @default(0)
+  refundedAmount   Int              @default(0)
+  /// Human readable reason for gateway choice (routing engine output)
+  routingReason    String?
+  ruleId           String?
+  idempotencyKey   String?
+  description      String?
+  customerEmail    String?
+  /// Merchant's own order reference
+  reference        String?
+  /// Hosted checkout/redirect URL from gateway (no card data ever touches us)
+  redirectUrl      String?
+  failureCode      String?
+  failureMessage   String?
+  metadata         Json?
+  livemode         Boolean          @default(false)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  merchant         Merchant         @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  attempts         PaymentAttempt[]
+  refunds          Refund[]
+
+  @@unique([merchantId, idempotencyKey])
+  @@index([merchantId, createdAt])
+  @@index([merchantId, status])
+  @@index([gateway, gatewayPaymentId])
+}
+
+/// Each try against a gateway (failover produces several attempts)
+model PaymentAttempt {
+  id               String          @id @default(cuid())
+  paymentId        String
+  gateway          GatewayProvider
+  sequence         Int
+  status           AttemptStatus
+  gatewayPaymentId String?
+  fee              Int             @default(0)
+  latencyMs        Int?
+  errorCode        String?
+  errorMessage     String?
+  createdAt        DateTime        @default(now())
+  payment          Payment         @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([gateway, createdAt])
+}
+
+model Refund {
+  id              String   @id @default(cuid())
+  paymentId       String
+  amount          Int
+  reason          String?
+  gatewayRefundId String?
+  status          String   @default("SUCCEEDED")
+  createdAt       DateTime @default(now())
+  payment         Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+}
+
+model Settlement {
+  id          String           @id @default(cuid())
+  merchantId  String
+  gateway     GatewayProvider
+  periodStart DateTime
+  periodEnd   DateTime
+  gross       Int
+  fees        Int
+  net         Int
+  count       Int
+  status      SettlementStatus @default(PENDING)
+  settledAt   DateTime?
+  merchant    Merchant         @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([merchantId, periodStart])
+}
+
+// ───────────── Developer: API keys & webhooks ─────────────
+
+model ApiKey {
+  id         String     @id @default(cuid())
+  merchantId String
+  name       String
+  mode       ApiKeyMode @default(TEST)
+  /// Visible prefix e.g. "rk_test_ab12"
+  prefix     String     @unique
+  /// SHA-256 of the full secret (secret shown once at creation)
+  hash       String     @unique
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime   @default(now())
+  merchant   Merchant   @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+}
+
+model WebhookEndpoint {
+  id              String            @id @default(cuid())
+  merchantId      String
+  url             String
+  /// Signing secret, encrypted
+  encryptedSecret String
+  events          String[]
+  enabled         Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  merchant        Merchant          @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  deliveries      WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id         String          @id @default(cuid())
+  endpointId String
+  event      String
+  payload    Json
+  statusCode Int?
+  success    Boolean         @default(false)
+  attempts   Int             @default(0)
+  createdAt  DateTime        @default(now())
+  endpoint   WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+}
+
+/// Raw inbound webhooks from gateways (after signature verification)
+model GatewayEvent {
+  id         String          @id @default(cuid())
+  provider   GatewayProvider
+  externalId String
+  type       String
+  payload    Json
+  verified   Boolean         @default(false)
+  processed  Boolean         @default(false)
+  createdAt  DateTime        @default(now())
+
+  @@unique([provider, externalId])
+}
+
+// ───────────── Compliance ─────────────
+
+model AuditLog {
+  id         String    @id @default(cuid())
+  merchantId String?
+  userId     String?
+  action     String
+  target     String?
+  ip         String?
+  metadata   Json?
+  createdAt  DateTime  @default(now())
+  merchant   Merchant? @relation(fields: [merchantId], references: [id], onDelete: SetNull)
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([merchantId, createdAt])
+}
+
+/// Contact / demo requests from the landing site
+model Lead {
+  id            String     @id @default(cuid())
+  name          String
+  email         String
+  phone         String?
+  company       String?
+  monthlyVolume String?
+  message       String?
+  type          String     @default("demo")
+  status        LeadStatus @default(NEW)
+  createdAt     DateTime   @default(now())
+}

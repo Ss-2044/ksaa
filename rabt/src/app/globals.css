@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Calm fintech palette — light */
+:root {
+  --background: #f8fafc;
+  --foreground: #0b1530;
+  --card: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --accent: #14b8a6;
+  --success: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+}
+
+.dark {
+  --background: #070d1f;
+  --foreground: #e6ebf5;
+  --card: #0d1630;
+  --muted: #121d3a;
+  --muted-foreground: #94a3b8;
+  --border: #1e2a4a;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --accent: #2dd4bf;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.brand-gradient { background-image: linear-gradient(135deg, #2563eb, #14b8a6); }
+.brand-text {
+  background-image: linear-gradient(135deg, #2563eb, #14b8a6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
