@@ -3,7 +3,7 @@
  * Brand & global settings — change the product name here only.
  */
 export const siteConfig = {
-  name: { ar: "ربط", en: "Rabt" },
+  name: { ar: "دَفلو", en: "Daflow" },
   tagline: {
     ar: "ربط واحد لكل بوابات الدفع",
     en: "One integration for every payment gateway",

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /** The flow mark: an open "D" whose inner wave represents money in motion. */
 export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
-  const id = "rabt-mark-gradient";
+  const id = "daflow-mark-gradient";
   const stroke = mono ? "currentColor" : `url(#${id})`;
   return (
     <svg viewBox="0 0 120 120" fill="none" className={cn("size-8 shrink-0", className)} aria-hidden="true">

@@ -11,7 +11,7 @@ import { DEFAULT_FEES, GATEWAYS, METHODS, MOCK_SUCCESS_RATE } from "../src/lib/g
 
 const db = new PrismaClient();
 
-const DEMO_EMAIL = "demo@rabt.sa";
+const DEMO_EMAIL = "demo@daflow.sa";
 const DEMO_PASSWORD = "Demo@12345";
 const DAYS = 90;
 
@@ -225,12 +225,12 @@ async function main() {
   await db.settlement.createMany({ data: settlements });
 
   // Merchant API key (shown once)
-  const secret = `rk_test_${randomToken(24)}`;
+  const secret = `dk_test_${randomToken(24)}`;
   await db.apiKey.create({ data: { merchantId: merchant.id, name: "متجر سلة — تجريبي", mode: "TEST", prefix: secret.slice(0, 14), hash: sha256(secret) } });
 
   await db.webhookEndpoint.create({
     data: {
-      merchantId: merchant.id, url: "https://nakhla.example.sa/webhooks/rabt",
+      merchantId: merchant.id, url: "https://nakhla.example.sa/webhooks/daflow",
       encryptedSecret: encrypt(`whsec_${randomToken(24)}`), events: ["payment.succeeded", "payment.failed", "refund.created"],
     },
   });

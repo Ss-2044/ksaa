@@ -1,4 +1,4 @@
-# ربط | Rabt — منصة تنسيق المدفوعات
+# دَفلو | Daflow — منصة تنسيق المدفوعات
 
 منصة سعودية لتنسيق المدفوعات (Payment Orchestration). يربط التاجر مرة واحدة مع المنصة، فتوصله بعدة بوابات دفع (ميسر، هايبرباي، تاب، جيديا). المنصة:
 
@@ -35,7 +35,7 @@
 المتطلبات: Node.js 20.9 أو أحدث، و PostgreSQL 14 أو أحدث.
 
 ```bash
-cd rabt
+cd daflow
 npm install
 cp .env.example .env        # ثم عبّئ القيم (انظر الجدول أدناه)
 npm run db:migrate          # إنشاء الجداول
@@ -46,15 +46,15 @@ npm run dev                 # http://localhost:3000
 إن لم يكن PostgreSQL مثبتاً، شغّله عبر Docker:
 
 ```bash
-docker run -d --name rabt-db -p 5432:5432 \
-  -e POSTGRES_USER=rabt -e POSTGRES_PASSWORD=rabt -e POSTGRES_DB=rabt postgres:16
+docker run -d --name daflow-db -p 5432:5432 \
+  -e POSTGRES_USER=daflow -e POSTGRES_PASSWORD=daflow -e POSTGRES_DB=daflow postgres:16
 ```
 
 ### الحساب التجريبي
 
 | | |
 |---|---|
-| البريد | `demo@rabt.sa` |
+| البريد | `demo@daflow.sa` |
 | كلمة المرور | `Demo@12345` |
 
 ينشئ الـ seed أيضاً مفتاح API تجريبياً ويطبعه **مرة واحدة** في الطرفية. البيانات حتمية (deterministic)، فتظهر الأرقام نفسها عند كل تشغيل.
@@ -87,7 +87,7 @@ docker run -d --name rabt-db -p 5432:5432 \
 ## هيكل المشروع
 
 ```
-rabt/
+daflow/
 ├─ prisma/
 │  ├─ schema.prisma      # نموذج البيانات
 │  ├─ migrations/
@@ -126,7 +126,7 @@ rabt/
 ## النشر على Vercel
 
 1. **قاعدة البيانات:** أنشئ قاعدة PostgreSQL مُدارة، مثل Neon أو Supabase أو Vercel Postgres.
-2. **المستودع:** استورد المستودع في Vercel، واضبط **Root Directory** على `rabt`.
+2. **المستودع:** استورد المستودع في Vercel، واضبط **Root Directory** على `daflow`.
 3. **المتغيرات:** أضف متغيرات البيئة من الجدول أعلاه. استخدم قيماً جديدة لـ `AUTH_SECRET` و `ENCRYPTION_KEY`، ولا تعِد استخدام قيم التطوير.
 4. **أمر البناء:** اضبط **Build Command** على:
    ```
