@@ -7,7 +7,7 @@ import bcrypt from "bcryptjs";
 import { randomUUID } from "node:crypto";
 import { encrypt, sha256, randomToken } from "../src/lib/crypto";
 import { calcFee } from "../src/lib/money";
-import { DEFAULT_FEES, GATEWAYS, METHODS, MOCK_SUCCESS_RATE } from "../src/lib/gateways-meta";
+import { DEFAULT_FEES, GATEWAYS, METHODS, MOCK_SUCCESS_RATE, gatewayLabel } from "../src/lib/gateways-meta";
 
 const db = new PrismaClient();
 
@@ -143,10 +143,10 @@ async function main() {
       let reason: string;
       if (amount >= 200000) {
         order = [...GATEWAYS].sort((a, b) => MOCK_SUCCESS_RATE[b] - MOCK_SUCCESS_RATE[a]);
-        reason = "قاعدة «المبالغ الكبيرة»: الأعلى نسبة نجاح";
+        reason = `قاعدة «المبالغ الكبيرة»: الأعلى نسبة نجاح ← ${gatewayLabel[order[0]].ar}`;
       } else {
         order = cheapest(method, amount);
-        reason = method === "MADA" ? "قاعدة «مدى»: الأقل عمولة" : "قاعدة «البطاقات»: الأقل عمولة";
+        reason = `${method === "MADA" ? "قاعدة «مدى»" : "قاعدة «البطاقات»"}: الأقل عمولة ← ${gatewayLabel[order[0]].ar}`;
       }
       order = order.slice(0, 3);
 
@@ -173,7 +173,7 @@ async function main() {
         // Issuer declines are not retried on another gateway — only technical failures fail over
         if (err && ["insufficient_funds", "expired_card"].includes(err[0])) break;
       }
-      if (seq > 1 && ok) reason += ` — تحويل تلقائي إلى ${final} بعد فشل ${order[0]}`;
+      if (seq > 1 && ok) reason += ` — تحويل تلقائي إلى ${gatewayLabel[final].ar} بعد فشل ${gatewayLabel[order[0]].ar}`;
 
       let status: Prisma.PaymentCreateManyInput["status"] = ok ? "SUCCEEDED" : "FAILED";
       let refundedAmount = 0;
