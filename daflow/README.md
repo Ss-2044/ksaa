@@ -312,22 +312,31 @@ npm run keys:rotate        # يجب أن يطبع: 0 failures
 
 ## النشر على Vercel
 
-1. **قاعدة البيانات:** أنشئ قاعدة PostgreSQL مُدارة، مثل Neon أو Supabase أو Vercel Postgres.
-2. **المستودع:** استورد المستودع في Vercel، واضبط **Root Directory** على `daflow`.
-3. **المتغيرات:** أضف متغيرات البيئة من الجدول أعلاه. استخدم قيماً جديدة لـ `AUTH_SECRET` و `ENCRYPTION_KEY`، ولا تعِد استخدام قيم التطوير.
-4. **أمر البناء:** اضبط **Build Command** على:
-   ```
-   prisma migrate deploy && next build
-   ```
-5. **متغيرات الإنتاج:** لا تضبط `ALLOW_LOCALHOST_URLS` ولا `ALLOW_MOCK_IN_LIVE`. حد الطلبات يستخدم PostgreSQL تلقائياً، ويمكن التبديل إلى Upstash بـ `RATE_LIMIT_STORE=upstash`.
-6. **البيانات التجريبية (اختياري):** شغّل الـ seed مرة واحدة من جهازك على قاعدة الإنتاج:
-   ```
-   DATABASE_URL=... ENCRYPTION_KEY=... npm run db:seed
-   ```
+المشروع جاهز لـ Vercel: السكربت `npm run vercel-build` يشغّله Vercel تلقائياً، وينفّذ بالترتيب:
+1. الـ migrations على اتصال مباشر بقاعدة البيانات.
+2. البيانات التجريبية (اختياري).
+3. البناء.
 
-- **Connection pooling (مثل Neon أو Supabase):** استخدم رابط الـ pooled في `DATABASE_URL` للتطبيق، أما الـ migrations فتحتاج اتصالاً مباشراً. اضبط أمر البناء هكذا:
-  ```
-  DATABASE_URL=$DIRECT_URL prisma migrate deploy && next build
-  ```
-- **`NEXT_PUBLIC_APP_URL`:** يجب أن يكون نطاق الإنتاج الفعلي (مثلاً `https://daflow.sa`)، لأن منه تُبنى روابط عودة العميل وصفحة الدفع التجريبية.
-- **بيانات الدخول التجريبية:** لا تظهر في صفحة الدخول على الإنتاج، إلا إذا ضبطت `SHOW_DEMO_LOGIN=true`.
+### الخطوات
+
+1. **استيراد المستودع:** من vercel.com: **Add New › Project**، ثم استورد المستودع، واضبط **Root Directory** على `daflow`.
+2. **قاعدة البيانات:** من **Storage › Create Database › Neon** في نفس المشروع. يضبط Vercel تلقائياً `DATABASE_URL` و `DATABASE_URL_UNPOOLED`.
+3. **متغيرات البيئة:** من **Settings › Environment Variables**:
+
+| المتغير | القيمة |
+|---|---|
+| `AUTH_SECRET` | قيمة عشوائية: `openssl rand -base64 32` |
+| `ENCRYPTION_KEY` | قيمة عشوائية مختلفة: `openssl rand -base64 32` (32 بايت). **احفظها**، لأن ضياعها يعني ضياع مفاتيح البوابات المخزنة |
+| `SEED_DEMO` | `true` لعرض الحساب التجريبي، واحذفه عند الإطلاق الحقيقي |
+| `SHOW_DEMO_LOGIN` | `true` لإظهار بيانات الدخول التجريبية في صفحة الدخول |
+
+4. **فرع الإنتاج:** الكود على الفرع `claude/daflow-logo-design-9bdnsw`. إما أن تدمجه في `main`، أو تضبط **Settings › Git › Production Branch** على هذا الفرع.
+5. **النشر:** اضغط **Deploy**، أو **Redeploy** بعد إضافة المتغيرات.
+
+### ملاحظات
+
+- **الرابط العام:** `NEXT_PUBLIC_APP_URL` اختياري على Vercel، فإن لم تضبطه يُستخدم نطاق المشروع تلقائياً. اضبطه عند ربط نطاق خاص (مثلاً `https://daflow.sa`).
+- **الحساب التجريبي:** مع `SEED_DEMO=true` يُعاد إنشاء التاجر التجريبي ببيانات حديثة في كل نشر.
+- **متغيرات لا تُضبط في الإنتاج:** `ALLOW_LOCALHOST_URLS` و `ALLOW_MOCK_IN_LIVE`.
+- **حد الطلبات:** يستخدم PostgreSQL تلقائياً، ويمكن التبديل إلى Upstash بـ `RATE_LIMIT_STORE=upstash`.
+- **التحقق قبل النشر:** إذا نقص `AUTH_SECRET` أو `ENCRYPTION_KEY` أو قاعدة البيانات، يتوقف البناء برسالة توضّح الناقص.

@@ -12,7 +12,10 @@ export const siteConfig = {
     ar: "منصة سعودية لتنسيق المدفوعات: وجّه كل عملية لأنسب بوابة، وحوّل تلقائياً عند الفشل، وتابع كل شيء من لوحة واحدة.",
     en: "A Saudi payment orchestration platform: route every transaction to the best gateway, fail over automatically, and track everything in one dashboard.",
   },
-  url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+  // On Vercel, falls back to the project's production domain when NEXT_PUBLIC_APP_URL isn't set
+  url:
+    process.env.NEXT_PUBLIC_APP_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   supportEmail: "support@example.com",
   salesEmail: "sales@example.com",
   /** ألوان الشعار (تدرّج) — Logo gradient colors */

@@ -17,7 +17,8 @@
     "test:e2e": "node tests/e2e/api.e2e.mjs \"$(npx tsx tests/e2e/setup.ts)\"",
     "keys:rotate": "tsx --env-file-if-exists=.env scripts/rotate-encryption-key.ts",
     "test:integration": "vitest run --config vitest.integration.config.mts",
-    "test:e2e:dashboard": "node tests/e2e/dashboard.e2e.cjs"
+    "test:e2e:dashboard": "node tests/e2e/dashboard.e2e.cjs",
+    "vercel-build": "node scripts/vercel-build.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
