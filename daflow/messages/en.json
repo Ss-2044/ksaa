@@ -42,9 +42,18 @@
       "eyebrow": "The problem",
       "title": "Relying on a single gateway costs more than you think",
       "items": [
-        { "title": "Fees higher than necessary", "body": "Each gateway is cheapest for different card types. Sending everything through one means overpaying on most of it." },
-        { "title": "Complex integrations", "body": "Every gateway has a different API, docs and webhooks. Adding one more means weeks of developer time." },
-        { "title": "Declines = lost sales", "body": "When a gateway goes down or rejects a payment for technical reasons, the customer leaves and doesn't come back." }
+        {
+          "title": "Fees higher than necessary",
+          "body": "Each gateway is cheapest for different card types. Sending everything through one means overpaying on most of it."
+        },
+        {
+          "title": "Complex integrations",
+          "body": "Every gateway has a different API, docs and webhooks. Adding one more means weeks of developer time."
+        },
+        {
+          "title": "Declines = lost sales",
+          "body": "When a gateway goes down or rejects a payment for technical reasons, the customer leaves and doesn't come back."
+        }
       ]
     },
     "solution": {
@@ -56,21 +65,54 @@
       "eyebrow": "Features",
       "title": "Everything you need to run payments with confidence",
       "items": [
-        { "icon": "route", "title": "Smart routing", "body": "Your rules: mada to the cheapest gateway, large amounts to the highest success rate, or a fixed gateway per type." },
-        { "icon": "shield", "title": "Automatic failover", "body": "If the first gateway fails for a technical reason, we retry on a backup in milliseconds — invisible to the customer." },
-        { "icon": "chart", "title": "Unified dashboard", "body": "Sales, fees and settlements from every gateway in one place, with CSV export." },
-        { "icon": "percent", "title": "Fee comparison", "body": "See what you pay each gateway per card type, and how much you saved versus a single gateway." },
-        { "icon": "code", "title": "One simple API", "body": "A unified REST API with idempotency, signed webhooks and a full sandbox." },
-        { "icon": "lock", "title": "Security first", "body": "We never touch card data, keys are encrypted, and every sensitive action is audit-logged." }
+        {
+          "icon": "route",
+          "title": "Smart routing",
+          "body": "Your rules: mada to the cheapest gateway, large amounts to the highest success rate, or a fixed gateway per type."
+        },
+        {
+          "icon": "shield",
+          "title": "Automatic failover",
+          "body": "If the first gateway fails for a technical reason, we retry on a backup in milliseconds — invisible to the customer."
+        },
+        {
+          "icon": "chart",
+          "title": "Unified dashboard",
+          "body": "Sales, fees and settlements from every gateway in one place, with CSV export."
+        },
+        {
+          "icon": "percent",
+          "title": "Fee comparison",
+          "body": "See what you pay each gateway per card type, and how much you saved versus a single gateway."
+        },
+        {
+          "icon": "code",
+          "title": "One simple API",
+          "body": "A unified REST API with idempotency, signed webhooks and a full sandbox."
+        },
+        {
+          "icon": "lock",
+          "title": "Security first",
+          "body": "We never touch card data, keys are encrypted, and every sensitive action is audit-logged."
+        }
       ]
     },
     "how": {
       "eyebrow": "How it works",
       "title": "Three steps to go live",
       "steps": [
-        { "title": "Connect your gateways", "body": "Add API keys for the gateways you use from the dashboard. They're stored encrypted." },
-        { "title": "Define routing rules", "body": "Choose a strategy per payment type and order your fallback gateways." },
-        { "title": "Integrate your store once", "body": "One API call creates the payment. We handle the rest." }
+        {
+          "title": "Connect your gateways",
+          "body": "Add API keys for the gateways you use from the dashboard. They're stored encrypted."
+        },
+        {
+          "title": "Define routing rules",
+          "body": "Choose a strategy per payment type and order your fallback gateways."
+        },
+        {
+          "title": "Integrate your store once",
+          "body": "One API call creates the payment. We handle the rest."
+        }
       ]
     },
     "gateways": {
@@ -81,10 +123,22 @@
       "eyebrow": "By the numbers",
       "title": "Impact you can see in your margins",
       "items": [
-        { "value": "Up to 25%", "label": "Lower processing fees" },
-        { "value": "+3.5%", "label": "Higher success rate" },
-        { "value": "4", "label": "Gateways, one integration" },
-        { "value": "< 50ms", "label": "Routing decision time" }
+        {
+          "value": "Up to 25%",
+          "label": "Lower processing fees"
+        },
+        {
+          "value": "+3.5%",
+          "label": "Higher success rate"
+        },
+        {
+          "value": "4",
+          "label": "Gateways, one integration"
+        },
+        {
+          "value": "< 50ms",
+          "label": "Routing decision time"
+        }
       ],
       "note": "Illustrative figures based on simulation; results vary by merchant."
     },
@@ -103,47 +157,158 @@
     "custom": "Custom",
     "plans": [
       {
-        "id": "starter", "name": "Starter", "price": "0", "tx": "SAR 0.30",
+        "id": "starter",
+        "name": "Starter",
+        "price": "0",
+        "tx": "SAR 0.30",
         "desc": "For new stores that want to try more than one gateway.",
         "cta": "Start for free",
-        "features": ["Up to 2 gateways", "1 routing rule", "Automatic failover", "Dashboard & reports", "Email support"]
+        "features": [
+          "Up to 2 gateways",
+          "1 routing rule",
+          "Automatic failover",
+          "Dashboard & reports",
+          "Email support"
+        ]
       },
       {
-        "id": "growth", "name": "Growth", "price": "499", "tx": "SAR 0.15",
+        "id": "growth",
+        "name": "Growth",
+        "price": "499",
+        "tx": "SAR 0.15",
         "desc": "For growing stores that want maximum savings.",
         "cta": "Start 14-day trial",
-        "features": ["All supported gateways", "Unlimited routing rules", "Fee comparison & analytics", "Webhooks & CSV export", "Up to 10 users", "Priority support"]
+        "features": [
+          "All supported gateways",
+          "Unlimited routing rules",
+          "Fee comparison & analytics",
+          "Webhooks & CSV export",
+          "Up to 10 users",
+          "Priority support"
+        ]
       },
       {
-        "id": "enterprise", "name": "Enterprise", "price": null, "tx": null,
+        "id": "enterprise",
+        "name": "Enterprise",
+        "price": null,
+        "tx": null,
         "desc": "For large businesses with high volumes and special requirements.",
         "cta": "Contact sales",
-        "features": ["Everything in Growth", "Volume-based pricing", "SLA", "Dedicated account manager", "Unlimited users & roles", "Custom gateway integrations"]
+        "features": [
+          "Everything in Growth",
+          "Volume-based pricing",
+          "SLA",
+          "Dedicated account manager",
+          "Unlimited users & roles",
+          "Custom gateway integrations"
+        ]
       }
     ],
     "compare": {
       "title": "Compare plans",
       "feature": "Feature",
       "rows": [
-        { "label": "Gateways", "values": ["2", "All", "All + custom"] },
-        { "label": "Routing rules", "values": ["1", "Unlimited", "Unlimited"] },
-        { "label": "Automatic failover", "values": [true, true, true] },
-        { "label": "Fee comparison", "values": [false, true, true] },
-        { "label": "Webhooks", "values": [true, true, true] },
-        { "label": "CSV export", "values": [false, true, true] },
-        { "label": "Audit log", "values": ["7 days", "90 days", "Unlimited"] },
-        { "label": "Users", "values": ["2", "10", "Unlimited"] },
-        { "label": "SLA", "values": [false, false, "99.95%"] },
-        { "label": "Support", "values": ["Email", "Priority", "Account manager"] }
+        {
+          "label": "Gateways",
+          "values": [
+            "2",
+            "All",
+            "All + custom"
+          ]
+        },
+        {
+          "label": "Routing rules",
+          "values": [
+            "1",
+            "Unlimited",
+            "Unlimited"
+          ]
+        },
+        {
+          "label": "Automatic failover",
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Fee comparison",
+          "values": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Webhooks",
+          "values": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "CSV export",
+          "values": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "label": "Audit log",
+          "values": [
+            "7 days",
+            "90 days",
+            "Unlimited"
+          ]
+        },
+        {
+          "label": "Users",
+          "values": [
+            "2",
+            "10",
+            "Unlimited"
+          ]
+        },
+        {
+          "label": "SLA",
+          "values": [
+            false,
+            false,
+            "99.95%"
+          ]
+        },
+        {
+          "label": "Support",
+          "values": [
+            "Email",
+            "Priority",
+            "Account manager"
+          ]
+        }
       ]
     },
     "faq": {
       "title": "FAQ",
       "items": [
-        { "q": "Do you receive my sales funds?", "a": "No. Funds flow from the gateway straight to your bank account under your contract with it. Our role is purely technical: routing and reporting." },
-        { "q": "Do I need contracts with the gateways?", "a": "Yes — you keep your own accounts with each gateway and connect their keys to Daflow. We can help you get in touch with gateways if needed." },
-        { "q": "Do you store card data?", "a": "Never. Customers enter card details on the gateway's own hosted pages or secure elements; it never passes through our servers." },
-        { "q": "When is the per-payment fee charged?", "a": "Only on successful payments. Failed attempts and failover retries are free." }
+        {
+          "q": "Do you receive my sales funds?",
+          "a": "No. Funds flow from the gateway straight to your bank account under your contract with it. Our role is purely technical: routing and reporting."
+        },
+        {
+          "q": "Do I need contracts with the gateways?",
+          "a": "Yes — you keep your own accounts with each gateway and connect their keys to Daflow. We can help you get in touch with gateways if needed."
+        },
+        {
+          "q": "Do you store card data?",
+          "a": "Never. Customers enter card details on the gateway's own hosted pages or secure elements; it never passes through our servers."
+        },
+        {
+          "q": "When is the per-payment fee charged?",
+          "a": "Only on successful payments. Failed attempts and failover retries are free."
+        }
       ]
     }
   },
@@ -178,15 +343,46 @@
     "errors": {
       "title": "Error codes",
       "rows": [
-        { "code": "400", "desc": "Invalid request body" },
-        { "code": "401", "desc": "Missing or invalid API key" },
-        { "code": "409", "desc": "Idempotency-Key reused with different parameters" },
-        { "code": "429", "desc": "Rate limit exceeded" },
-        { "code": "502", "desc": "All available gateways failed for this payment" }
+        {
+          "code": "400",
+          "desc": "Invalid request body, or unknown fields (card data is never accepted)"
+        },
+        {
+          "code": "401",
+          "desc": "Missing, invalid or revoked API key"
+        },
+        {
+          "code": "404",
+          "desc": "Payment not found (or belongs to another merchant)"
+        },
+        {
+          "code": "409",
+          "desc": "Idempotency-Key reused with different parameters"
+        },
+        {
+          "code": "422",
+          "desc": "No gateway connected"
+        },
+        {
+          "code": "429",
+          "desc": "Rate limit exceeded (120 requests/minute per key)"
+        },
+        {
+          "code": "502",
+          "desc": "All available gateways failed for this payment"
+        }
       ]
     },
     "ctaTitle": "Try it now in the sandbox",
-    "ctaBody": "Create an account and get a test key in a minute. All gateways run in simulation mode."
+    "ctaBody": "Create an account and get a test key in a minute. All gateways run in simulation mode.",
+    "refunds": {
+      "title": "Refunds",
+      "body": "Full (omit amount) or partial refunds. Total refunds can never exceed the payment amount, even under concurrent requests."
+    },
+    "simulate": {
+      "title": "Testing failover",
+      "body": "With test keys only, send simulate to force the first (or every) gateway to fail and verify how your store handles failover."
+    }
   },
   "contact": {
     "metaTitle": "Contact us",
@@ -203,7 +399,12 @@
       "phonePlaceholder": "05xxxxxxxx",
       "company": "Company name",
       "volume": "Monthly sales volume",
-      "volumeOptions": { "lt100k": "Under SAR 100k", "100k-500k": "SAR 100k – 500k", "500k-2m": "SAR 500k – 2M", "gt2m": "Over SAR 2M" },
+      "volumeOptions": {
+        "lt100k": "Under SAR 100k",
+        "100k-500k": "SAR 100k – 500k",
+        "500k-2m": "SAR 500k – 2M",
+        "gt2m": "Over SAR 2M"
+      },
       "select": "Select…",
       "message": "Message",
       "optional": "optional",
@@ -231,23 +432,59 @@
     "privacy": {
       "title": "Privacy policy",
       "sections": [
-        { "h": "Introduction", "p": "This policy explains how {name} collects, uses and protects data, in line with the Saudi Personal Data Protection Law (PDPL)." },
-        { "h": "Data we collect", "p": "Account data (name, email, business) and the payment data needed for routing and reporting (amount, method, status). We never collect or store card numbers or CVVs." },
-        { "h": "How we use data", "p": "To provide the service, route payments, produce reports, support you and comply with regulations." },
-        { "h": "Sharing", "p": "We share payment data only with the selected gateway, and only as needed to complete the payment. We never sell data." },
-        { "h": "Security", "p": "We encrypt sensitive keys, restrict access and audit-log every sensitive action." },
-        { "h": "Your rights", "p": "You may request access to, correction of, or deletion of your data by contacting us." }
+        {
+          "h": "Introduction",
+          "p": "This policy explains how {name} collects, uses and protects data, in line with the Saudi Personal Data Protection Law (PDPL)."
+        },
+        {
+          "h": "Data we collect",
+          "p": "Account data (name, email, business) and the payment data needed for routing and reporting (amount, method, status). We never collect or store card numbers or CVVs."
+        },
+        {
+          "h": "How we use data",
+          "p": "To provide the service, route payments, produce reports, support you and comply with regulations."
+        },
+        {
+          "h": "Sharing",
+          "p": "We share payment data only with the selected gateway, and only as needed to complete the payment. We never sell data."
+        },
+        {
+          "h": "Security",
+          "p": "We encrypt sensitive keys, restrict access and audit-log every sensitive action."
+        },
+        {
+          "h": "Your rights",
+          "p": "You may request access to, correction of, or deletion of your data by contacting us."
+        }
       ]
     },
     "terms": {
       "title": "Terms of service",
       "sections": [
-        { "h": "Acceptance", "p": "By using {name} you agree to these terms." },
-        { "h": "Nature of the service", "p": "{name} is a technical payment orchestration platform. We are not a payment gateway or financial institution and never receive or hold merchant funds." },
-        { "h": "Merchant obligations", "p": "Merchants must hold valid gateway contracts, comply with applicable regulations and keep their keys confidential." },
-        { "h": "Fees", "p": "Fees are charged per the chosen plan and exclude gateway fees, which merchants pay directly to gateways." },
-        { "h": "Limitation of liability", "p": "We are not liable for gateway outages or their decisions to approve or decline payments." },
-        { "h": "Governing law", "p": "These terms are governed by the laws of the Kingdom of Saudi Arabia." }
+        {
+          "h": "Acceptance",
+          "p": "By using {name} you agree to these terms."
+        },
+        {
+          "h": "Nature of the service",
+          "p": "{name} is a technical payment orchestration platform. We are not a payment gateway or financial institution and never receive or hold merchant funds."
+        },
+        {
+          "h": "Merchant obligations",
+          "p": "Merchants must hold valid gateway contracts, comply with applicable regulations and keep their keys confidential."
+        },
+        {
+          "h": "Fees",
+          "p": "Fees are charged per the chosen plan and exclude gateway fees, which merchants pay directly to gateways."
+        },
+        {
+          "h": "Limitation of liability",
+          "p": "We are not liable for gateway outages or their decisions to approve or decline payments."
+        },
+        {
+          "h": "Governing law",
+          "p": "These terms are governed by the laws of the Kingdom of Saudi Arabia."
+        }
       ]
     }
   }

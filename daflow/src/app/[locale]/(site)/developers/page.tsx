@@ -32,11 +32,26 @@ const createResponse = `{
   "redirect_url": "https://checkout.geidea.example/session/abc123",
   "routing": {
     "rule": "mada → lowest fee",
-    "reason": "geidea: 0.80% vs moyasar 1.00%",
-    "fallbacks": ["moyasar", "tap"]
+    "strategy": "lowest_fee",
+    "reason": "rule \"mada → lowest fee\": lowest fee — geidea 1.99 SAR vs moyasar 2.49 SAR",
+    "order": ["geidea", "moyasar", "tap"]
   },
+  "attempts": [
+    { "gateway": "geidea", "sequence": 1, "status": "pending", "latency_ms": 212, "error": null }
+  ],
+  "fee": 0,
+  "livemode": false,
   "created_at": "2026-12-01T18:42:10Z"
 }`;
+
+const refundCurl = `curl ${BASE}/payments/pay_cm4x9a2k10003/refunds \\
+  -H "Authorization: Bearer dk_test_xxxxxxxxxxxxxxxx" \\
+  -H "Content-Type: application/json" \\
+  -d '{ "amount": 5000, "reason": "partial return" }'   # omit amount for a full refund`;
+
+const simulateCurl = `# Sandbox only — test your failover handling
+-d '{ "amount": 24900, "method": "mada", "simulate": "first_gateway_down" }'
+# or "all_gateways_down" → 502 all_gateways_failed`;
 
 const nodeExample = `import crypto from "node:crypto";
 
@@ -105,6 +120,14 @@ export default async function DevelopersPage({ params }: PageProps<"/[locale]/de
 
         <Doc title={t("status.title")} body={t("status.body")} method="GET" path="/v1/payments/:id">
           <CodeBlock title="cURL" code={getCurl} />
+        </Doc>
+
+        <Doc title={t("refunds.title")} body={t("refunds.body")} method="POST" path="/v1/payments/:id/refunds">
+          <CodeBlock title="cURL" code={refundCurl} />
+        </Doc>
+
+        <Doc title={t("simulate.title")} body={t("simulate.body")}>
+          <CodeBlock title="Sandbox" code={simulateCurl} />
         </Doc>
 
         <Doc title={t("idempotency.title")} body={t("idempotency.body")}>

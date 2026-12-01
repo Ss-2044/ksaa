@@ -196,6 +196,12 @@ model Payment {
   refundedAmount   Int              @default(0)
   /// Human readable reason for gateway choice (routing engine output)
   routingReason    String?
+  /// Structured routing decision (strategy, candidates, fees, order) — rendered per-locale in the dashboard
+  routingDecision  Json?
+  /// SHA-256 of the canonical request body, to detect Idempotency-Key reuse with different parameters
+  requestHash      String?
+  /// Where the gateway sends the customer after the hosted page
+  callbackUrl      String?
   ruleId           String?
   idempotencyKey   String?
   description      String?

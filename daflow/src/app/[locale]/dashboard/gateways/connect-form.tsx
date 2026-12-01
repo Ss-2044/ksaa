@@ -39,7 +39,11 @@ export function ConnectForm({ provider, connected, sandbox }: { provider: string
         <input type="checkbox" name="sandbox" defaultChecked={sandbox} className="size-4 accent-[var(--primary)]" />
         {t("gateways.sandbox")}
       </label>
-      {state.error && <Alert>{state.error === "forbidden" ? t("common.forbidden") : t("gateways.invalid")}</Alert>}
+      {state.error && (
+        <Alert>
+          {state.error === "forbidden" ? t("common.forbidden") : state.error === "verify" ? `${t("gateways.verifyFailed")}: ${state.message}` : t("gateways.invalid")}
+        </Alert>
+      )}
       <div className="flex gap-2">
         <Button type="submit" size="sm" disabled={pending}>{pending ? t("common.saving") : t("common.save")}</Button>
         <Button type="button" size="sm" variant="ghost" onClick={() => setOpenedAt(0)}>{t("common.cancel")}</Button>

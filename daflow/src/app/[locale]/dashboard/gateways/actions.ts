@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { encrypt } from "@/lib/crypto";
 import { audit } from "@/lib/audit";
 import { GATEWAYS } from "@/lib/gateways-meta";
+import { getAdapter } from "@/lib/gateways";
 import type { ActionResult } from "@/lib/dashboard/action-result";
 
 const schema = z.object({
@@ -23,6 +24,14 @@ export async function connectGateway(_prev: ActionResult, form: FormData): Promi
     if (!parsed.success) return { error: "invalid", nonce: Date.now() };
     const d = parsed.data;
     const provider = d.provider as (typeof GATEWAYS)[number];
+    // Check the keys with the gateway before storing them
+    const check = await getAdapter(provider).verifyCredentials({
+      publishableKey: d.publishableKey, secretKey: d.secretKey, webhookSecret: d.webhookSecret, sandbox: d.sandbox === "on",
+    });
+    if (!check.ok) {
+      await audit({ action: "gateway.verify_failed", merchantId: merchant.id, userId: user.id, target: provider });
+      return { error: "verify", message: check.error, nonce: Date.now() };
+    }
     const data = {
       status: "CONNECTED" as const,
       sandbox: d.sandbox === "on",

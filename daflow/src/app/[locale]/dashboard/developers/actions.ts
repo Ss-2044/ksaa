@@ -7,6 +7,7 @@ import { audit } from "@/lib/audit";
 import { encrypt, randomToken } from "@/lib/crypto";
 import { generateApiKey } from "@/lib/api-keys";
 import { WEBHOOK_EVENTS } from "@/lib/webhooks/events";
+import { allowLocalUrls } from "@/lib/env";
 import type { ActionResult } from "@/lib/dashboard/action-result";
 
 const refresh = () => revalidatePath("/[locale]/dashboard/developers", "page");
@@ -42,7 +43,7 @@ export async function revokeApiKey(form: FormData) {
 
 const httpsUrl = z.url().max(500).refine((u) => {
   const url = new URL(u);
-  return url.protocol === "https:" || (process.env.NODE_ENV !== "production" && url.hostname === "localhost");
+  return url.protocol === "https:" || (allowLocalUrls() && url.hostname === "localhost");
 });
 
 export async function createWebhook(_prev: ActionResult, form: FormData): Promise<ActionResult> {

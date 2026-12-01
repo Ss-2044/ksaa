@@ -9,6 +9,8 @@ import { Link } from "@/i18n/navigation";
 import { Badge, Card, PageHeader, StatusBadge } from "@/components/dashboard/ui";
 import type { Locale } from "@/config/site";
 import { cn } from "@/lib/utils";
+import { fmtPercent } from "@/lib/format";
+import type { Decision } from "@/lib/routing/engine";
 
 export default async function PaymentDetail({ params }: PageProps<"/[locale]/dashboard/payments/[id]">) {
   const { locale, id } = await params;
@@ -25,10 +27,11 @@ export default async function PaymentDetail({ params }: PageProps<"/[locale]/das
   if (!p) notFound();
 
   const Back = l === "ar" ? ArrowRight : ArrowLeft;
+  const decision = p.routingDecision as Decision | null;
   const rows: [string, React.ReactNode][] = [
     [t("payments.amount"), <span key="a" className="font-semibold">{fmtMoney(p.amount, l)}</span>],
     [t("payments.fee"), fmtMoney(p.fee, l)],
-    [t("payments.net"), fmtMoney(p.amount - p.fee - p.refundedAmount, l)],
+    [t("payments.net"), fmtMoney(p.status === "FAILED" || p.status === "PENDING" ? 0 : p.amount - p.fee - p.refundedAmount, l)],
     [t("payments.method"), methodLabel[p.method][l]],
     [t("payments.gateway"), p.gateway ? gatewayLabel[p.gateway][l] : "—"],
     [t("payments.reference"), <span key="r" className="font-mono text-xs">{p.reference ?? "—"}</span>],
@@ -62,7 +65,36 @@ export default async function PaymentDetail({ params }: PageProps<"/[locale]/das
         </Card>
         <div className="space-y-6">
           <Card title={<span className="inline-flex items-center gap-2"><Route className="size-4 text-primary" />{t("payments.routing")}</span>}>
-            <p className="px-5 py-4 text-sm leading-relaxed">{p.routingReason ?? "—"}</p>
+            {decision ? (
+              <div className="space-y-3 px-5 py-4 text-sm">
+                <p className="flex flex-wrap items-center gap-2">
+                  <Badge tone="primary">{t(`routing.strategies.${decision.strategy}`)}</Badge>
+                  <span className="text-muted-foreground">{decision.ruleName ?? t("payments.defaultRule")}</span>
+                </p>
+                <table className="w-full text-xs">
+                  <thead><tr className="text-muted-foreground">
+                    <th className="py-1.5 text-start font-medium">#</th><th className="py-1.5 text-start font-medium">{t("payments.gateway")}</th>
+                    <th className="py-1.5 text-start font-medium">{t("payments.fee")}</th><th className="py-1.5 text-start font-medium">{t("payments.successRate")}</th>
+                  </tr></thead>
+                  <tbody>
+                    {decision.order.map((g, i) => {
+                      const c = decision.candidates.find((x) => x.gateway === g);
+                      return (
+                        <tr key={g} className={cn("border-t", i === 0 && "font-semibold")}>
+                          <td className="py-1.5">{i === 0 ? "★" : i + 1}</td>
+                          <td className="py-1.5">{gatewayLabel[g][l]}</td>
+                          <td className="py-1.5 tabular-nums">{c?.fee != null ? fmtMoney(c.fee, l) : "—"}</td>
+                          <td className="py-1.5 tabular-nums">{c ? fmtPercent(c.successRate, l) : "—"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                <p className="text-xs text-muted-foreground" dir="ltr">{p.routingReason}</p>
+              </div>
+            ) : (
+              <p className="px-5 py-4 text-sm leading-relaxed">{p.routingReason ?? "—"}</p>
+            )}
           </Card>
           <Card title={t("payments.attempts")}>
             <ol className="relative space-y-0 px-5 py-4">

@@ -145,7 +145,9 @@
       "net": "Net",
       "failover": "Failover",
       "idempotencyKey": "Idempotency key",
-      "description": "Description"
+      "description": "Description",
+      "defaultRule": "Default rule",
+      "successRate": "Success rate"
     },
     "gateways": {
       "title": "Gateways",
@@ -169,7 +171,8 @@
       "disconnected": "Gateway disconnected",
       "invalid": "Enter valid publishable and secret keys",
       "encrypted": "Keys are encrypted with AES-256-GCM",
-      "mockNote": "Gateways run in simulation mode at this stage."
+      "mockNote": "Gateways run in simulation mode unless a real adapter is enabled via environment variables.",
+      "verifyFailed": "The gateway rejected these keys"
     },
     "routing": {
       "title": "Routing rules",
