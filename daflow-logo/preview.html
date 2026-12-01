@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=IBM+Plex+Sans+Arabic:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Outfit,sans-serif;background:#F6F8FB}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px;width:1100px}
+.card{border-radius:20px;height:280px;display:flex;align-items:center;justify-content:center;gap:22px}
+.light{background:#fff;box-shadow:0 1px 3px #0001}.dark{background:#0B1530}
+.mark{width:96px;height:96px}
+.txt{display:flex;flex-direction:column;line-height:1}
+.en{font-size:58px;font-weight:500;letter-spacing:-1px;color:#0B1530}
+.en span{font-weight:300}
+.ar{font-family:'IBM Plex Sans Arabic';font-size:26px;font-weight:300;color:#64748B;margin-top:6px}
+.dark .en{color:#fff}.dark .ar{color:#94A3B8}
+.icon{width:150px;height:150px;border-radius:36px;display:flex;align-items:center;justify-content:center}
+.icon.l{background:linear-gradient(135deg,#2563EB,#14B8A6)}.icon.d{background:#fff}
+.icon img{width:110px}
+.row{display:flex;gap:40px;align-items:center}
+.ar-big{font-family:'IBM Plex Sans Arabic';font-size:60px;font-weight:500;color:#0B1530}
+</style></head><body><div class="grid">
+<div class="card light"><img class="mark" src="mark.svg"><div class="txt"><div class="en">Da<span>flow</span></div><div class="ar">دَفلو · بوابات الدفع</div></div></div>
+<div class="card dark"><img class="mark" src="mark.svg"><div class="txt"><div class="en">Da<span>flow</span></div><div class="ar">دَفلو · بوابات الدفع</div></div></div>
+<div class="card light"><div class="ar-big">دَفلو</div><img class="mark" src="mark.svg"></div>
+<div class="card light"><div class="row"><div class="icon l"><img src="mark-white.svg"></div><div class="icon d" style="box-shadow:0 1px 3px #0002"><img src="mark.svg"></div></div></div>
+</div></body></html>

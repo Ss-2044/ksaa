@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="g" x1="20" y1="100" x2="100" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <!-- D outline, open at the bottom-left: the payment "flow" leaves the mark -->
+  <path d="M34 92 V28 H58 a32 32 0 0 1 0 64 H50" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- inner wave: the flow of money -->
+  <path d="M46 62 c5 -8 10 -8 15 0 s10 8 15 0" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <!-- transaction dot -->
+</svg>
