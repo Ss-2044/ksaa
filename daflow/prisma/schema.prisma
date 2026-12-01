@@ -358,3 +358,12 @@ model Lead {
   status        LeadStatus @default(NEW)
   createdAt     DateTime   @default(now())
 }
+
+/// Shared fixed-window rate-limit counters (RATE_LIMIT_STORE=postgres)
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}

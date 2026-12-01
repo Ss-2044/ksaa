@@ -98,9 +98,16 @@ export async function createPayment(merchant: Pick<Merchant, "id">, livemode: bo
     const conn = conns.find((c) => c.provider === gateway);
     const creds = conn && readCredentials(conn);
     if (!creds) continue;
+    const adapter = getAdapter(gateway);
     seq++;
+    // Safety: a live (real-money) payment must never be "processed" by a simulator
+    if (livemode && adapter.kind === "mock" && process.env.ALLOW_MOCK_IN_LIVE !== "true") {
+      lastError = { code: "gateway_not_live", message: `${gateway} has no live adapter enabled` };
+      await db.paymentAttempt.create({ data: { paymentId: payment.id, gateway, sequence: seq, status: "FAILED", errorCode: lastError.code, errorMessage: lastError.message } });
+      continue;
+    }
     const started = Date.now();
-    const res = await getAdapter(gateway).createPayment({
+    const res = await adapter.createPayment({
       paymentId: payment.id, amount: params.amount, currency: params.currency, method: params.method,
       description: params.description, reference: params.reference, customerEmail: params.customerEmail,
       returnUrl: `${siteConfig.url}/api/checkout/return/${payment.id}`,

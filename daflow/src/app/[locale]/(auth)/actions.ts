@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
-import { signIn, signOut } from "@/auth";
+import { auth, signIn, signOut } from "@/auth";
 import { db } from "@/lib/db";
 import { audit } from "@/lib/audit";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -24,7 +24,7 @@ export async function loginAction(_prev: AuthState, form: FormData): Promise<Aut
   if (!email || !password) return { error: "required", email };
 
   const ip = clientIp(await headers());
-  if (!rateLimit(`login:${ip}:${email}`, 10, 15 * 60_000).ok || !rateLimit(`login-ip:${ip}`, 30, 15 * 60_000).ok) {
+  if (!(await rateLimit(`login:${ip}:${email}`, 10, 15 * 60_000)).ok || !(await rateLimit(`login-ip:${ip}`, 30, 15 * 60_000)).ok) {
     return { error: "rateLimited", email };
   }
 
@@ -57,7 +57,7 @@ export async function signupAction(_prev: AuthState, form: FormData): Promise<Au
   if (!raw.terms) return { error: "terms", ...keep };
 
   const ip = clientIp(await headers());
-  if (!rateLimit(`signup:${ip}`, 5, 60 * 60_000).ok) return { error: "rateLimited", ...keep };
+  if (!(await rateLimit(`signup:${ip}`, 5, 60 * 60_000)).ok) return { error: "rateLimited", ...keep };
 
   const parsed = signupSchema.safeParse(raw);
   if (!parsed.success) {
@@ -87,5 +87,7 @@ export async function signupAction(_prev: AuthState, form: FormData): Promise<Au
 
 export async function logoutAction(form: FormData) {
   const locale = String(form.get("locale") ?? "ar");
+  const session = await auth();
+  if (session?.user?.id) await audit({ action: "auth.logout", userId: session.user.id });
   await signOut({ redirectTo: `${locale === "ar" ? "" : `/${locale}`}/login` });
 }

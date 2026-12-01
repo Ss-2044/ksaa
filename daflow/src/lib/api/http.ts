@@ -25,7 +25,7 @@ type Authed = { merchant: Merchant; key: ApiKey; headers: Record<string, string>
 export async function authenticate(req: NextRequest): Promise<Authed | { error: NextResponse }> {
   const ip = clientIp(req.headers);
   // Pre-auth IP limit blunts key-guessing
-  if (!rateLimit(`api-ip:${ip}`, 600, 60_000).ok) return { error: apiError(429, "rate_limited", "Too many requests") };
+  if (!(await rateLimit(`api-ip:${ip}`, 600, 60_000)).ok) return { error: apiError(429, "rate_limited", "Too many requests") };
 
   const m = /^Bearer\s+(dk_(?:test|live)_[A-Za-z0-9_-]{20,64})$/.exec(req.headers.get("authorization") ?? "");
   if (!m) return { error: apiError(401, "authentication_error", "Missing or malformed API key. Use: Authorization: Bearer dk_test_…") };
@@ -33,7 +33,7 @@ export async function authenticate(req: NextRequest): Promise<Authed | { error: 
   const key = await db.apiKey.findUnique({ where: { hash: sha256(m[1]) }, include: { merchant: true } });
   if (!key || key.revokedAt) return { error: apiError(401, "authentication_error", "Invalid or revoked API key") };
 
-  const rl = rateLimit(`api-key:${key.id}`, KEY_RATE.limit, KEY_RATE.windowMs);
+  const rl = await rateLimit(`api-key:${key.id}`, KEY_RATE.limit, KEY_RATE.windowMs);
   const headers = {
     "X-RateLimit-Limit": String(KEY_RATE.limit),
     "X-RateLimit-Remaining": String(rl.remaining),

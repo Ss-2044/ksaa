@@ -1,0 +1,58 @@
+name: Daflow CI
+
+on:
+  push:
+    paths: ["daflow/**", ".github/workflows/daflow.yml"]
+  pull_request:
+    paths: ["daflow/**", ".github/workflows/daflow.yml"]
+
+defaults:
+  run:
+    working-directory: daflow
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: daflow, POSTGRES_PASSWORD: daflow, POSTGRES_DB: daflow }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U daflow" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://daflow:daflow@localhost:5432/daflow?schema=public
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      ALLOW_LOCALHOST_URLS: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: daflow/package-lock.json }
+      - name: Generate throwaway secrets
+        run: |
+          echo "AUTH_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          echo "ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npx prisma migrate deploy
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run build
+      - run: npm run db:seed
+      - name: Install Playwright (global, so it doesn't change the app's dependencies)
+        run: |
+          npm i -g playwright
+          npx playwright install --with-deps chromium
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Start server
+        run: |
+          npm start > server.log 2>&1 &
+          npx --yes wait-on http://localhost:3000 --timeout 60000
+      - run: npm run test:e2e
+      - run: npm run db:seed && npm run test:e2e:dashboard
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e-artifacts, path: "daflow/test-results\ndaflow/server.log" }

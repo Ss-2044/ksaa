@@ -15,7 +15,7 @@ import { clientIp, rateLimit } from "@/lib/rate-limit";
 export async function POST(req: NextRequest, ctx: RouteContext<"/api/webhooks/[provider]">) {
   const provider = (await ctx.params).provider.toUpperCase() as GatewayProvider;
   if (!GATEWAYS.includes(provider)) return NextResponse.json({ error: "unknown provider" }, { status: 404 });
-  if (!rateLimit(`gw-hook:${clientIp(req.headers)}`, 300, 60_000).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  if (!(await rateLimit(`gw-hook:${clientIp(req.headers)}`, 300, 60_000)).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
   const raw = await req.text();
   if (raw.length > 64_000) return NextResponse.json({ error: "too large" }, { status: 413 });

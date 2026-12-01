@@ -1,6 +1,8 @@
 import "server-only";
 import { createHmac } from "node:crypto";
 import { lookup } from "node:dns/promises";
+import dns from "node:dns";
+import { Agent, fetch as undiciFetch } from "undici";
 import { isIP } from "node:net";
 import type { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
@@ -29,6 +31,26 @@ export async function assertPublicUrl(raw: string) {
   if (addrs.some((a) => isPrivateAddress(a.address))) throw new Error("webhook URL resolves to a private address");
 }
 
+/**
+ * DNS-rebinding-safe connections: the address is validated *at connect time* (the same lookup the socket uses),
+ * so a hostname can't resolve to a public IP during the check and to 169.254.169.254 a moment later.
+ */
+const safeAgent = new Agent({
+  connect: {
+    lookup(hostname, options, cb) {
+      dns.lookup(hostname, { ...options, all: true }, (err, addresses) => {
+        if (err) return cb(err, "", 0);
+        const list = addresses as unknown as dns.LookupAddress[];
+        const local = allowLocalUrls() && (hostname === "localhost" || hostname === "127.0.0.1");
+        if (!local && list.some((a) => isPrivateAddress(a.address))) return cb(new Error(`blocked private address for ${hostname}`), "", 0);
+        // Node passes `all: true` when it wants the array form
+        if ((options as dns.LookupOptions).all) return (cb as unknown as (e: null, a: dns.LookupAddress[]) => void)(null, list);
+        cb(null, list[0].address, list[0].family);
+      });
+    },
+  },
+});
+
 const RETRY_DELAYS = [0, 1_000, 4_000];
 
 async function deliver(endpoint: { id: string; url: string; encryptedSecret: string }, event: WebhookEvent, payload: Prisma.InputJsonValue) {
@@ -42,7 +64,8 @@ async function deliver(endpoint: { id: string; url: string; encryptedSecret: str
     attempts++;
     try {
       await assertPublicUrl(endpoint.url);
-      const res = await fetch(endpoint.url, {
+      const res = await undiciFetch(endpoint.url, {
+        dispatcher: safeAgent,
         method: "POST",
         body,
         redirect: "manual", // never follow redirects (could point inside the network)

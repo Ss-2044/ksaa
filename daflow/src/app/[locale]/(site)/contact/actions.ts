@@ -29,7 +29,7 @@ export async function submitLead(_prev: ContactState, formData: FormData): Promi
     [...formData.entries()].filter(([k, v]) => !k.startsWith("$") && typeof v === "string").map(([k, v]) => [k, String(v).slice(0, 2000)]),
   );
   const ip = clientIp(await headers());
-  if (!rateLimit(`lead:${ip}`, 5, 10 * 60_000).ok) return { status: "rate_limited", values };
+  if (!(await rateLimit(`lead:${ip}`, 5, 10 * 60_000)).ok) return { status: "rate_limited", values };
 
   const parsed = schema.safeParse(values);
   if (!parsed.success) {

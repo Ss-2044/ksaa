@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
   if (!session?.user?.id) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   const m = await db.membership.findFirst({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" } });
   if (!m || !can(m.role, "payments:export")) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  if (!rateLimit(`export:${session.user.id}`, 10, 60_000).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  if (!(await rateLimit(`export:${session.user.id}`, 10, 60_000)).ok) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
   const f = parsePaymentFilters(Object.fromEntries(req.nextUrl.searchParams));
   const rows = await db.payment.findMany({
