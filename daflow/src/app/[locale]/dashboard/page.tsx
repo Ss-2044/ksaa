@@ -56,7 +56,7 @@ export default async function OverviewPage({ params, searchParams }: PageProps<"
     <>
       <PageHeader title={t("overview.title")} subtitle={t("overview.subtitle")} actions={<RangeTabs current={range} path="/dashboard" />} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
         <Kpi label={t("overview.volume")} value={fmtMoney(o.cur.volume, l, false, true)} delta={delta(o.cur.volume, o.prev.volume, l)}
           hint={t("overview.avgTicket", { amount: fmtMoney(o.cur.ok ? o.cur.volume / o.cur.ok : 0, l) })} />
         <Kpi label={t("overview.count")} value={fmtNumber(o.cur.count, l)} delta={delta(o.cur.count, o.prev.count, l)} />
