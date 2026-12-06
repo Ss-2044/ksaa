@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>BART. — Kiosk Invitations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F8D5DC;--pink2:#F2BCC7;--cream:#FDF7F4;--red:#E11D2A;--dark:#9E111B;--fu:#E6007E;--ink:#2A0D12;
+  --grad:linear-gradient(120deg,#E11D2A,#E6007E)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Cairo,sans-serif;background:#181113;display:flex;flex-wrap:wrap;gap:60px;justify-content:center;padding:60px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+[contenteditable]:focus{outline:3px dashed var(--fu)}
+
+.poster{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--cream);flex:none}
+/* floor */
+.floor{position:absolute;left:0;right:0;bottom:0;height:230px;
+  background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(225,29,42,.22) 118px 121px);
+  -webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.floor::before{content:"";position:absolute;top:0;left:40px;right:40px;height:5px;background:var(--red);border-radius:5px}
+.floor::after{content:"";position:absolute;top:80px;left:0;right:0;height:3px;background:rgba(225,29,42,.22)}
+
+/* roof sign */
+.roof{position:absolute;top:110px;left:70px;right:70px;height:270px;background:var(--pink);border:6px solid var(--red);border-radius:20px;
+  display:flex;align-items:center;justify-content:center;gap:50px;box-shadow:0 22px 0 -6px var(--pink2),0 22px 0 0 var(--red)}
+.roof .en{font:900 150px Outfit;color:var(--red);letter-spacing:-4px;line-height:1;
+  text-shadow:2px 2px 0 var(--dark),4px 4px 0 var(--dark),6px 6px 0 var(--dark),8px 8px 0 var(--dark),10px 10px 18px rgba(158,17,27,.35)}
+.roof .ar{font:900 140px Cairo;color:var(--red);line-height:1;margin-top:-20px;
+  text-shadow:-2px 2px 0 var(--dark),-4px 4px 0 var(--dark),-6px 6px 0 var(--dark),-8px 8px 0 var(--dark),-10px 10px 18px rgba(158,17,27,.35)}
+.badge{position:absolute;top:-30px;left:60px;background:var(--grad);color:#fff;font:800 28px Outfit;padding:10px 26px;border-radius:99px;transform:rotate(-4deg);box-shadow:0 10px 24px rgba(230,0,126,.35);letter-spacing:.5px}
+.lights{position:absolute;top:410px;left:0;right:0;display:flex;justify-content:space-around;padding:0 260px;z-index:2}
+.lights i{width:46px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--red);box-shadow:0 18px 40px 14px rgba(255,220,180,.55)}
+
+/* body */
+.body{position:absolute;top:400px;left:120px;right:120px;bottom:226px;background:var(--pink);border:6px solid var(--red);border-bottom:0;padding:70px 46px 0}
+.signs{display:flex;justify-content:space-between;gap:20px;margin-bottom:34px}
+.sign{flex:1;background:var(--red);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;box-shadow:0 7px 0 var(--dark)}
+.sign small{display:block;font:700 22px Outfit;letter-spacing:2px;opacity:.85}
+.sign b{font-size:32px;font-weight:800;line-height:1.3}
+
+/* window */
+.window{background:var(--cream);border:12px solid var(--red);border-radius:6px;position:relative;padding:44px 44px 40px;height:1040px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  box-shadow:inset 0 0 0 4px #fff}
+.window .mull{position:absolute;top:0;height:26px;width:12px;background:var(--red)}
+.tag{display:inline-block;background:#FFE4EA;color:var(--red);border:3px solid var(--red);font-weight:800;font-size:28px;padding:4px 22px;border-radius:12px}
+.kick{font-size:34px;font-weight:600;color:#7a4750;margin-top:26px}
+.name{font-weight:900;font-size:108px;line-height:1.25;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 10px 10px}
+.head{font-weight:900;font-size:66px;line-height:1.35;color:var(--ink);margin-top:18px}
+.head em{font-style:normal;color:var(--red)}
+.sub{font-size:34px;font-weight:600;color:#5c3a40;margin-top:14px;line-height:1.55}
+.perks{display:flex;gap:16px;margin-top:30px;width:100%}
+.perk{flex:1;background:var(--pink);border:3px dashed var(--red);border-radius:18px;padding:16px 6px 12px;font-weight:800;font-size:30px;color:var(--dark)}
+.perk span{display:block;font-size:52px;line-height:1.2}
+.info{display:grid;grid-template-columns:1fr 1.2fr 1fr;width:100%;margin-top:34px;border-top:4px solid var(--red);border-bottom:4px solid var(--red);padding:22px 0}
+.info div+div{border-inline-start:3px dashed #e8a5ae}
+.info small{display:block;font-size:26px;color:#8a5a62;font-weight:700}
+.info b{font-size:38px;font-weight:900;color:var(--ink)}
+.to{width:100%;text-align:right;font-size:34px;font-weight:800;color:var(--red);margin-top:36px}
+.to i{display:block;border-bottom:4px dotted #e8a5ae;height:64px}
+.foot{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.foot p{font-size:30px;font-weight:800;color:var(--red);text-align:right;line-height:1.4}
+.foot p small{display:block;font-size:24px;color:#8a5a62;font-weight:600}
+.qr{width:150px;height:150px;flex:none;border:4px solid var(--red);border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--red);font:800 26px Outfit}
+.pins{display:flex;justify-content:space-between;width:100%;margin-top:34px;position:relative}
+.pins::before{content:"";position:absolute;top:42px;left:80px;right:80px;border-top:5px dashed #e8a5ae}
+.pin{width:30%;position:relative}
+.pin svg{width:84px;height:84px;display:block;margin:0 auto 6px}
+.pin b{display:block;font-size:36px;font-weight:900}
+.pin small{font-size:26px;color:#8a5a62;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. Hand delivery ============ -->
+<div class="poster" id="k1">
+  <div class="roof"><span class="en ltr">BART.</span><span class="ar">بارت</span><span class="badge ltr">PRIVATE INVITE</span></div>
+  <div class="lights"><i></i><i></i></div>
+  <div class="body">
+    <div class="signs">
+      <div class="sign"><small class="ltr">ORDER</small><b class="ltr">GUEST +1</b></div>
+      <div class="sign"><small class="ltr">PICK UP</small><b>قهوة + حلا</b></div>
+    </div>
+    <div class="window">
+      <span class="mull" style="right:33%"></span><span class="mull" style="left:33%"></span>
+      <span class="tag">دعوة خاصة</span>
+      <div class="head" contenteditable>دعوتك في يدك…<br><em>والضيافة جاهزة</em><br>لك ولمرافقك</div>
+      <div class="perks">
+        <div class="perk"><span>☕</span>قهوتك</div>
+        <div class="perk"><span>🍰</span>حلاك</div>
+        <div class="perk"><span class="ltr">+1</span>مرافق</div>
+      </div>
+      <div class="to">إلى:<i contenteditable></i></div>
+      <div class="foot">
+        <p contenteditable>أبرز البطاقة عند الاستلام<small>في أي فرع من فروعنا الثلاثة · حياك الله</small></p>
+        <div class="qr">QR</div>
+      </div>
+    </div>
+  </div>
+  <div class="floor"></div>
+</div>
+
+<!-- ============ 2. Blogger ============ -->
+<div class="poster" id="k2">
+  <div class="roof"><span class="en ltr">BART.</span><span class="ar">بارت</span><span class="badge ltr" id="kDrop">CREATOR PASS</span></div>
+  <div class="lights"><i></i><i></i></div>
+  <div class="body">
+    <div class="signs">
+      <div class="sign"><small class="ltr">ORDER</small><b class="ltr">CREATOR +1</b></div>
+      <div class="sign"><small class="ltr">PICK UP</small><b id="kSignBranch">فرعك</b></div>
+    </div>
+    <div class="window">
+      <span class="mull" style="right:33%"></span><span class="mull" style="left:33%"></span>
+      <span class="tag">دعوة صناع المحتوى</span>
+      <div class="kick">حيّاك الله يا</div>
+      <div class="name" id="kName" contenteditable>اسم البلوقر</div>
+      <div class="sub" contenteditable>تغطيتك وضيافتك مرتبة…<br>قهوة + حلا لك، ومعك شخص تحبه</div>
+      <div class="info">
+        <div><small id="kDay">الأحد</small><b id="kDate" contenteditable>التاريخ</b></div>
+        <div><small>الفرع</small><b id="kBranch" contenteditable>اسم الحي</b></div>
+        <div><small>الوقت</small><b id="kTime" contenteditable>٥:٠٠ م</b></div>
+      </div>
+      <div class="perks">
+        <div class="perk"><span>☕</span>قهوة</div>
+        <div class="perk"><span>🍰</span>حلا</div>
+        <div class="perk"><span class="ltr">+1</span>مرافق</div>
+      </div>
+      <div class="foot">
+        <p>الدعوة مخصصة للموعد والفرع المذكور<small>صوّر لحظتك ومنشنّا <b class="ltr">@bart</b></small></p>
+        <div class="qr">QR</div>
+      </div>
+    </div>
+  </div>
+  <div class="floor"></div>
+</div>
+
+<!-- ============ 3. Neighbors ============ -->
+<div class="poster" id="k3">
+  <div class="roof"><span class="en ltr">BART.</span><span class="ar">بارت</span><span class="badge ltr">NEIGHBOR PASS</span></div>
+  <div class="lights"><i></i><i></i></div>
+  <div class="body">
+    <div class="signs">
+      <div class="sign"><small class="ltr">ORDER</small><b>جيراننا</b></div>
+      <div class="sign"><small class="ltr">PICK UP</small><b>٣ فروع</b></div>
+    </div>
+    <div class="window">
+      <span class="mull" style="right:33%"></span><span class="mull" style="left:33%"></span>
+      <span class="tag">لأهل الحي 🏡</span>
+      <div class="head" style="font-size:100px;line-height:1.2;margin-top:26px">حياكم عند<br><em>جاركم</em></div>
+      <div class="sub" contenteditable>فنجالنا وحلانا يرحبون فيكم<br>قهوة وحلا لأهل البيت… علينا</div>
+      <div class="pins" id="kPins"></div>
+      <div class="foot">
+        <p contenteditable>الجار قبل الدار<small>جيبوا هذي الدعوة معكم · صالحة ٧ أيام</small></p>
+        <div class="qr">QR</div>
+      </div>
+    </div>
+  </div>
+  <div class="floor"></div>
+</div>
+
+<script>
+// عدّل الفروع هنا
+const BRANCHES=[{name:'فرع ١',hood:'اسم الحي'},{name:'فرع ٢',hood:'اسم الحي'},{name:'فرع ٣',hood:'اسم الحي'}];
+const pin='<svg viewBox="0 0 48 48"><path d="M24 45s15-14 15-26a15 15 0 0 0-30 0c0 12 15 26 15 26z" fill="#E11D2A"/><circle cx="24" cy="19" r="6" fill="#fff"/></svg>';
+kPins.innerHTML=BRANCHES.map(b=>`<div class="pin">${pin}<b>${b.name}</b><small>${b.hood}</small></div>`).join('');
+// دعوة البلوقر من الرابط: kiosk.html?name=...&day=...&date=...&branch=...&time=...
+const q=new URLSearchParams(location.search);
+if(q.get('name'))kName.textContent=q.get('name');
+if(q.get('day'))kDay.textContent=q.get('day');
+if(q.get('date'))kDate.textContent=q.get('date');
+if(q.get('branch')){kBranch.textContent=q.get('branch');kSignBranch.textContent=q.get('branch');}
+if(q.get('time'))kTime.textContent=q.get('time');
+</script>
+</body>
+</html>
