@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #120609; color: #f5e9ea; font-family: 'IBM Plex Sans Arabic', 'Outfit', sans-serif; }
+.design-root h1, .design-root h2, .design-root h3, .design-root p { margin: 0; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #3a1820; border-radius: 8px; }
+input[type="color"] { -webkit-appearance: none; border: none; padding: 0; background: none; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 2px solid rgba(255,255,255,.2); border-radius: 10px; }
