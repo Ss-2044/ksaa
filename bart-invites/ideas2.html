@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>BART. — Tuwaiq invitation concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Cairo:wght@900&family=Outfit:wght@700;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E11D2A;--dark:#9E111B;--pink:#F8D5DC;--cream:#F6EEE6;--ink:#2A0D12;--muted:#8a5a62;--grad:linear-gradient(150deg,#E11D2A 0%,#E9365F 55%,#C92FD0 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#181113;display:flex;flex-wrap:wrap;gap:60px;padding:60px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.poster{position:relative;width:1080px;height:1920px;overflow:hidden;flex:none}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.logo{border-radius:50%;overflow:hidden;display:block}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.17)}
+.pill{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:99px;box-shadow:0 8px 0 var(--dark)}
+.center{position:absolute;inset-inline:0;text-align:center}
+
+/* ========== A. MAP PIN ========== */
+#a{background:var(--cream)}
+#a .map{position:absolute;inset:0}
+#a .kick{top:120px;font-size:48px;font-weight:600;color:var(--muted)}
+#a h1{top:180px;font-size:120px;font-weight:700;line-height:1.15;color:var(--ink)}
+#a h1 span{color:var(--red)}
+#a .pin{position:absolute;top:520px;left:50%;transform:translateX(-50%);width:560px;filter:drop-shadow(0 30px 30px rgba(158,17,27,.35))}
+#a .pin .logo{position:absolute;top:70px;left:70px;width:420px;height:420px;border:12px solid #fff}
+#a .shadow{position:absolute;top:1255px;left:50%;width:300px;height:50px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(158,17,27,.35),transparent)}
+#a .you{position:absolute;top:1090px;left:130px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:30px;font-weight:700;color:var(--ink)}
+#a .you i{width:44px;height:44px;border-radius:50%;background:#fff;border:10px solid var(--red)}
+#a .offer{top:1360px}
+#a .offer .pill{font-size:54px;padding:20px 60px}
+#a .foot{top:1520px;font-size:44px;font-weight:600;color:var(--ink);line-height:1.5}
+#a .foot b{color:var(--red)}
+
+/* ========== B. CHEERS ========== */
+#b{background:var(--grad);color:#fff}
+#b .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3.5px);background-size:48px 48px}
+#b .kick{top:130px;font-size:46px;font-weight:600;opacity:.9}
+#b h1{top:190px;font-size:150px;font-weight:700;line-height:1.1;text-shadow:0 10px 0 rgba(74,6,22,.25)}
+#b .cups{position:absolute;top:560px;left:50%;transform:translateX(-50%);width:820px}
+#b .card{position:absolute;left:90px;right:90px;bottom:110px;height:470px;background:var(--cream);border-radius:56px;color:var(--ink);text-align:center;padding-top:60px;box-shadow:0 30px 60px rgba(74,6,22,.35)}
+#b .card .pill{font-size:52px;padding:18px 56px;margin-top:-120px;position:relative;top:-30px}
+#b .card h2{font-size:78px;font-weight:700;line-height:1.2;margin-top:-10px}
+#b .card h2 span{color:var(--red)}
+#b .card .logo{width:100px;height:100px;margin:26px auto 0}
+
+/* ========== C. POLAROID ========== */
+#c{background:var(--cream)}
+#c .band{position:absolute;top:0;left:0;right:0;height:640px;background:var(--grad)}
+#c .band::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 3px,transparent 3.5px);background-size:48px 48px}
+#c .head{top:110px;color:#fff;z-index:2}
+#c .head small{display:block;font-size:46px;font-weight:600;opacity:.9}
+#c .head b{display:block;font-size:130px;font-weight:700;line-height:1.15}
+#c .polar{position:absolute;top:470px;left:130px;width:820px;background:#fff;padding:34px 34px 0;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(42,13,18,.28);z-index:3}
+#c .polar img{display:block;width:100%;height:640px;object-fit:cover;object-position:center 60%;background:#F1E8DF}
+#c .polar .cap{font:700 76px 'Aref Ruqaa';color:var(--red);text-align:center;padding:14px 0 26px}
+#c .sg{position:absolute;width:82px;height:34px;background:#E11D2A;color:#fff;border-radius:6px;font:700 15px Outfit;display:grid;place-items:center;direction:ltr;box-shadow:0 3px 0 #9E111B}
+#c .tape{position:absolute;width:200px;height:56px;background:rgba(248,213,220,.85);z-index:4}
+#c .stamp{position:absolute;top:1170px;left:70px;width:270px;height:270px;border-radius:50%;background:var(--red);color:#fff;z-index:5;transform:rotate(-12deg);
+  display:grid;place-items:center;text-align:center;font-weight:700;font-size:40px;line-height:1.25;box-shadow:0 0 0 10px var(--cream),0 0 0 14px var(--red),0 20px 30px rgba(158,17,27,.35)}
+#c .stamp small{display:block;font-size:30px;font-weight:600;opacity:.9}
+#c .bottom{top:1500px;font-size:54px;font-weight:700;color:var(--ink);line-height:1.4}
+#c .bottom span{display:block;font-size:40px;font-weight:600;color:var(--muted)}
+#c .logo{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:110px;height:110px}
+</style>
+</head>
+<body>
+
+<!-- ===== A. وجهتك الجاية ===== -->
+<div class="poster" id="a">
+  <svg class="map" viewBox="0 0 1080 1920" fill="none" stroke="#EED6D2" stroke-linecap="round">
+    <path d="M-50 420L1130 300M-50 1100L1130 1000M200 -50L320 1970M820 -50L760 1970" stroke-width="46"/>
+    <path d="M-50 760L1130 700M520 -50L560 1970M-50 1650L1130 1560" stroke-width="22"/>
+    <path d="M200 1150C250 1250 400 1270 528 1250" stroke="#E11D2A" stroke-width="8" stroke-dasharray="4 22"/>
+  </svg>
+  <div class="center kick">وجهتك الجاية..</div>
+  <h1 class="center">بارت<br><span>فرع طويق</span></h1>
+  <div class="shadow"></div>
+  <div class="pin">
+    <svg viewBox="0 0 600 760"><path d="M300 0C134 0 0 134 0 300C0 520 300 760 300 760S600 520 600 300C600 134 466 0 300 0Z" fill="#E11D2A"/></svg>
+    <span class="logo"><img src="logo.jpg" alt=""></span>
+  </div>
+  <div class="center offer"><span class="pill">قهوة + حلا لشخصين ☕🍰</span></div>
+  <div class="center foot">شرفونا.. <b>والضيافة علينا</b></div>
+  <div class="you"><i></i>أنت هنا</div>
+</div>
+
+<!-- ===== B. لك ولمن تحب ===== -->
+<div class="poster" id="b">
+  <div class="dots"></div>
+  <div class="center kick">شرفونا في بارت</div>
+  <h1 class="center">لك..<br>ولمن تحب</h1>
+  <svg class="cups" viewBox="0 0 820 640" style="direction:ltr">
+    <defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E4D0"/><stop offset=".3" stop-color="#C99266"/><stop offset="1" stop-color="#7A4A2E"/></linearGradient></defs>
+    <defs><g id="cup">
+      <rect x="150" y="-10" width="20" height="150" rx="10" fill="#fff" transform="rotate(10 160 60)"/>
+      <path d="M50 110Q160 20 270 110Z" fill="#fff"/>
+      <rect x="30" y="104" width="260" height="28" rx="14" fill="#fff"/>
+      <path d="M44 132H276L250 470Q248 490 228 490H92Q72 490 70 470Z" fill="url(#cf)" stroke="#fff" stroke-width="8"/>
+      <rect x="90" y="160" width="56" height="50" rx="12" fill="#fff" opacity=".55" transform="rotate(-12 118 185)"/>
+      <rect x="170" y="180" width="52" height="46" rx="12" fill="#fff" opacity=".5" transform="rotate(10 196 203)"/>
+      <rect x="125" y="235" width="46" height="42" rx="10" fill="#fff" opacity=".4"/>
+      <circle cx="160" cy="355" r="50" fill="#fff"/>
+      <text x="160" y="374" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="50" fill="#E11D2A">B.</text>
+    </g></defs>
+    <use href="#cup" transform="translate(150 120) rotate(-14 160 300)"/>
+    <use href="#cup" transform="translate(370 120) rotate(14 160 300)"/>
+    <g fill="#fff"><path d="M410 70l12 40 40 12-40 12-12 40-12-40-40-12 40-12z"/><circle cx="330" cy="90" r="10"/><circle cx="500" cy="80" r="12"/><path d="M380 20v40M440 10v36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+  </svg>
+  <div class="card">
+    <span class="pill">قهوة + حلا لشخصين</span>
+    <h2>شرفونا في<br><span>بارت فرع طويق</span></h2>
+    <span class="logo"><img src="logo.jpg" alt=""></span>
+  </div>
+</div>
+
+<!-- ===== C. نستناكم هنا ===== -->
+<div class="poster" id="c">
+  <div class="band"></div>
+  <div class="center head"><small>شرفونا في بارت</small><b>فرع طويق</b></div>
+  <div class="polar">
+    <img src="people-kiosk.jpg" alt="">
+    <div class="cap">نستناكم هنا ..</div>
+    <span class="sg" style="left:350px;top:284px">ORDER</span><span class="sg" style="left:500px;top:290px">PICK UP</span>
+  </div>
+  <span class="tape" style="top:455px;left:120px;transform:rotate(-30deg)"></span>
+  <span class="tape" style="top:420px;left:770px;transform:rotate(24deg)"></span>
+  <div class="stamp"><div>قهوة + حلا<small>لشخصين</small></div></div>
+  <div class="center bottom">حياكم.. الضيافة علينا<span>جيبوا معكم شخص تحبونه</span></div>
+  <span class="logo"><img src="logo.jpg" alt=""></span>
+</div>
+
+</body>
+</html>
