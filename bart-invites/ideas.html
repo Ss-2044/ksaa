@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>BART. — Opening invitation ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@600;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#F8D5DC;--pink2:#F3C1CB;--red:#E11D2A;--dark:#9E111B;--cream:#FDF7F4;--ink:#2A0D12;--muted:#8a5a62}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;background:#181113;display:flex;flex-wrap:wrap;gap:60px;justify-content:center;align-items:flex-start;padding:60px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.poster{position:relative;overflow:hidden;flex:none}
+.logo{border-radius:50%;overflow:hidden;display:block}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.17)}
+.qr{background:#fff;border:3px solid var(--red);border-radius:18px;display:grid;place-items:center;color:var(--red);font:800 30px Outfit}
+
+/* ================= 1. ORDER TICKET ================= */
+#o1{width:1080px;height:1920px;background:var(--pink)}
+#o1 .lines{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 134px,rgba(225,29,42,.10) 134px 136px)}
+#o1 .slot{position:absolute;top:96px;left:130px;right:130px;height:40px;background:var(--red);border-radius:20px;box-shadow:inset 0 -10px 0 var(--dark)}
+#o1 .rcpt{position:absolute;top:116px;left:160px;right:160px;height:1690px;background:#FFFDFB;
+  border-left:3px solid var(--red);border-right:3px solid var(--red);padding:110px 64px 0;text-align:center;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/40px 51% repeat-x,linear-gradient(#000 0 0) top/100% 97% no-repeat;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/40px 51% repeat-x,linear-gradient(#000 0 0) top/100% 97% no-repeat;
+  filter:drop-shadow(0 30px 40px rgba(158,17,27,.25))}
+#o1 .rcpt .logo{width:170px;height:170px;margin:0 auto 18px}
+#o1 .mono{font:600 26px 'IBM Plex Mono';color:var(--muted);letter-spacing:2px}
+#o1 .cut{border-top:4px dashed var(--pink2);margin:30px 0}
+#o1 .lbl{display:inline-block;background:var(--red);color:#fff;font:800 30px Outfit;letter-spacing:3px;padding:8px 34px;border-radius:12px;box-shadow:0 6px 0 var(--dark)}
+#o1 h2{font-size:64px;font-weight:700;line-height:1.35;color:var(--ink);margin-top:26px}
+#o1 h2 em{font-style:normal;color:var(--red)}
+#o1 .items{margin-top:26px;font-size:32px;font-weight:600}
+#o1 .items div{display:flex;align-items:baseline;gap:14px}
+#o1 .items div::after{content:"";order:1;flex:1;border-bottom:3px dotted #e5b2ba}
+#o1 .items span:last-child{order:2;color:var(--red);font-weight:700}
+#o1 .rows{margin-top:30px;text-align:right;display:grid;gap:18px}
+#o1 .rows div{display:flex;justify-content:space-between;align-items:center;font-size:34px;border-bottom:2px solid #f4dde1;padding-bottom:14px}
+#o1 .rows small{color:var(--muted);font-size:28px;font-weight:500}
+#o1 .rows b{font-weight:700}
+#o1 .bottom{display:flex;align-items:center;gap:40px;margin-top:40px;text-align:right}
+#o1 .bottom .qr{width:250px;height:250px;flex:none}
+#o1 .bottom p{font-size:30px;color:var(--muted);line-height:1.5}
+#o1 .ready{font-size:74px;font-weight:700;color:var(--red);line-height:1.2;margin-bottom:8px}
+
+/* ================= 2. ARCHITECTURAL ================= */
+#o2{width:1080px;height:1350px;background:#F8F1E7}
+#o2 .rays{position:absolute;left:50%;top:760px;width:1800px;height:1800px;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(rgba(225,29,42,.09) 0 6deg,transparent 6deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent 75%);mask:radial-gradient(closest-side,#000 25%,transparent 75%)}
+#o2 .sun{position:absolute;left:50%;top:760px;width:700px;height:700px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(248,213,220,.95),rgba(248,213,220,0))}
+#o2 h1{position:absolute;top:80px;inset-inline:0;text-align:center;font-weight:700;font-size:96px;line-height:1.2;color:var(--red)}
+#o2 h1 span{display:block;color:var(--ink);font-size:76px}
+#o2 .kiosk{position:absolute;top:400px;left:90px;width:900px;
+  -webkit-mask:radial-gradient(ellipse 75% 75% at 50% 50%,#000 65%,transparent 100%);mask:radial-gradient(ellipse 75% 75% at 50% 50%,#000 65%,transparent 100%)}
+#o2 .cup{position:absolute;left:600px;top:690px;width:190px;transform:rotate(9deg);filter:drop-shadow(0 18px 18px rgba(158,17,27,.3))}
+#o2 .spark{position:absolute;color:var(--red);font-size:44px;line-height:1}
+#o2 .info{position:absolute;bottom:110px;left:110px;right:110px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:3px solid var(--red);border-bottom:3px solid var(--red);padding:22px 0}
+#o2 .info div+div{border-inline-start:2px solid #e9c3c8}
+#o2 .info small{display:block;font-size:26px;color:var(--muted);font-weight:500}
+#o2 .info b{font-size:40px;font-weight:700;color:var(--ink)}
+#o2 .foot{position:absolute;bottom:34px;inset-inline:0;text-align:center;font:600 24px Outfit;letter-spacing:6px;color:var(--red)}
+
+/* ================= 4. CUP SLEEVE ================= */
+#o4{width:1080px;height:1350px;background:var(--pink)}
+#o4 .tag{position:absolute;top:70px;inset-inline:0;text-align:center;font:800 28px Outfit;letter-spacing:6px;color:var(--red)}
+#o4 h2{position:absolute;top:120px;inset-inline:0;text-align:center;font-size:76px;font-weight:700;color:var(--ink);line-height:1.25}
+#o4 h2 em{font-style:normal;color:var(--red)}
+#o4 .mock{position:absolute;top:255px;left:50%;transform:translateX(-50%);width:420px}
+#o4 .flat{position:absolute;bottom:40px;left:0;width:1080px}
+#o4 .cap{position:absolute;bottom:425px;inset-inline:0;text-align:center;font-size:26px;color:var(--muted);font-weight:500}
+#sleeve{width:1080px;height:420px;background:#fff}
+</style>
+</head>
+<body>
+
+<!-- ================= 1. ORDER & PICK UP TICKET ================= -->
+<div class="poster" id="o1">
+  <div class="lines"></div>
+  <div class="rcpt">
+    <span class="logo"><img src="logo.jpg" alt=""></span>
+    <div class="mono ltr">BART. · GRAND OPENING · #0001</div>
+    <div class="cut"></div>
+
+    <span class="lbl ltr">ORDER</span>
+    <h2>قهوتك الأولى <em>علينا</em><br>بمناسبة الافتتاح!</h2>
+    <div class="items">
+      <div><span>قهوة الافتتاح × ١</span><span>علينا</span></div>
+    </div>
+    <div class="cut"></div>
+
+    <span class="lbl ltr">PICK UP</span>
+    <div class="rows">
+      <div><small>التاريخ</small><b contenteditable>اليوم والتاريخ</b></div>
+      <div><small>الوقت</small><b contenteditable>من — إلى</b></div>
+      <div><small>الموقع</small><b contenteditable>اسم الحي</b></div>
+    </div>
+
+    <div class="bottom">
+      <div class="qr">QR</div>
+      <div><div class="ready">حياك..<br>طلبك جاهز!</div><p>امسح الكود ويوديك<br>للوكيشن على قوقل ماب</p></div>
+    </div>
+  </div>
+  <div class="slot"></div>
+</div>
+
+<!-- ================= 2. ARCHITECTURAL CARD ================= -->
+<div class="poster" id="o2">
+  <div class="rays"></div><div class="sun"></div>
+  <h1>بارت فتح أبوابه..<span>والقهوة علينا!</span></h1>
+  <img class="kiosk" src="store.jpg" alt="">
+  <svg class="cup" viewBox="0 0 120 190" style="direction:ltr">
+    <defs><linearGradient id="cf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DCC4"/><stop offset=".35" stop-color="#C08A5E"/><stop offset="1" stop-color="#7A4A2E"/></linearGradient></defs>
+    <rect x="66" y="-6" width="9" height="70" rx="4" fill="#E11D2A" transform="rotate(14 70 30)"/>
+    <path d="M18 42Q60 6 102 42Z" fill="#fff" stroke="#E11D2A" stroke-width="3"/>
+    <rect x="10" y="40" width="100" height="11" rx="5.5" fill="#fff" stroke="#E11D2A" stroke-width="3"/>
+    <path d="M16 51H104L94 176Q93 182 86 182H34Q27 182 26 176Z" fill="url(#cf)" stroke="#E11D2A" stroke-width="3"/>
+    <rect x="30" y="62" width="22" height="20" rx="5" fill="#fff" opacity=".55" transform="rotate(-12 41 72)"/>
+    <rect x="62" y="70" width="20" height="18" rx="5" fill="#fff" opacity=".5" transform="rotate(10 72 79)"/>
+    <rect x="44" y="90" width="18" height="16" rx="4" fill="#fff" opacity=".4"/>
+    <circle cx="60" cy="132" r="20" fill="#E11D2A"/><text x="60" y="139" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="18" fill="#fff">B.</text>
+  </svg>
+  <span class="spark" style="left:815px;top:670px">✦</span>
+  <span class="spark" style="left:585px;top:640px;font-size:30px">✦</span>
+  <span class="spark" style="left:800px;top:860px;font-size:26px">✦</span>
+  <div class="info">
+    <div><small>اليوم</small><b contenteditable>التاريخ</b></div>
+    <div><small>الساعة</small><b contenteditable>الوقت</b></div>
+    <div><small>الحي</small><b contenteditable>اسم الحي</b></div>
+  </div>
+  <div class="foot ltr">BART. · بارت</div>
+</div>
+
+<!-- ================= 4. CUP SLEEVE ================= -->
+<div class="poster" id="o4">
+  <div class="tag ltr">VIP CUP SLEEVE</div>
+  <h2>هذا الكوب <em>ينتظرك</em></h2>
+  <svg class="mock" viewBox="0 0 500 660" style="direction:ltr">
+    <ellipse cx="250" cy="630" rx="150" ry="18" fill="#9E111B" opacity=".15"/>
+    <path d="M190 40c-10-16 10-24 0-40M250 40c-10-16 10-24 0-40M310 40c-10-16 10-24 0-40" fill="none" stroke="#E11D2A" stroke-width="5" stroke-linecap="round" opacity=".55" transform="translate(0,20)"/>
+    <path d="M130 108Q250 70 370 108Z" fill="#fff" stroke="#E11D2A" stroke-width="4"/>
+    <rect x="96" y="104" width="308" height="26" rx="13" fill="#fff" stroke="#E11D2A" stroke-width="4"/>
+    <path d="M108 130H392L360 610Q358 620 348 620H152Q142 620 140 610Z" fill="#fff" stroke="#E11D2A" stroke-width="4"/>
+    <path d="M119 290Q250 312 381 290L369 470Q250 492 131 470Z" fill="#F8D5DC" stroke="#E11D2A" stroke-width="4"/>
+    <text x="250" y="385" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="66" fill="#E11D2A" direction="ltr">BART.</text>
+    <text x="250" y="438" text-anchor="middle" font-family="IBM Plex Sans Arabic" direction="rtl" unicode-bidi="embed" font-weight="700" font-size="28" fill="#2A0D12">هذا الكوب ينتظرك..</text>
+  </svg>
+  <div class="cap">↓ ملف الطباعة (فرد الحامل)</div>
+  <svg class="flat" viewBox="0 250 1080 380" style="direction:ltr">
+    <path d="M112.5 275A1250 1250 0 0 0 967.5 275L1053 510A1500 1500 0 0 1 27 510Z" fill="#FDF7F4" stroke="#E11D2A" stroke-width="4"/>
+    <path d="M140 300A1270 1270 0 0 0 940 300" fill="none" stroke="#E11D2A" stroke-width="2" stroke-dasharray="10 10" opacity=".5"/>
+    <text x="540" y="425" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="64" fill="#E11D2A" direction="ltr">BART.</text>
+    <text x="540" y="490" text-anchor="middle" font-family="IBM Plex Sans Arabic" direction="rtl" unicode-bidi="embed" font-weight="700" font-size="36" fill="#2A0D12">هذا الكوب ينتظرك في افتتاح بارت..</text>
+    <text x="540" y="540" text-anchor="middle" font-family="IBM Plex Sans Arabic" direction="rtl" unicode-bidi="embed" font-weight="500" font-size="26" fill="#8a5a62">التاريخ · الموقع · جيبه معك وخذ مشروبك مجاناً</text>
+    <g transform="rotate(14 230 420)"><circle cx="230" cy="420" r="58" fill="#E11D2A"/><text x="230" y="414" text-anchor="middle" font-family="IBM Plex Sans Arabic" direction="rtl" unicode-bidi="embed" font-weight="700" font-size="26" fill="#fff">مشروبك</text><text x="230" y="446" text-anchor="middle" font-family="IBM Plex Sans Arabic" direction="rtl" unicode-bidi="embed" font-weight="700" font-size="26" fill="#fff">علينا</text></g>
+    <g transform="rotate(-14 850 420)"><circle cx="850" cy="420" r="58" fill="none" stroke="#E11D2A" stroke-width="4"/><text x="850" y="414" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="#E11D2A" direction="ltr">GRAND</text><text x="850" y="442" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="22" fill="#E11D2A" direction="ltr">OPENING</text></g>
+  </svg>
+</div>
+
+</body>
+</html>
