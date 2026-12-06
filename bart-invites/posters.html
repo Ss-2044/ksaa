@@ -87,6 +87,8 @@ body{font-family:Alexandria,sans-serif;background:#ddd;display:flex;flex-directi
 #hood .pin small{font-size:26px;color:#8a6a6f}
 #hood .note{position:absolute;bottom:40px;border-top:2px solid #ecd6cf;padding-top:24px;left:60px;right:60px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:#8a6a6f}
 #hood .note .logo{width:96px;height:96px}
+#hood .pin .em{display:grid;place-items:center;width:110px;height:110px;margin:0 auto 12px;border-radius:50%;background:#fff;border:4px solid #F6D9D3;font-size:56px;position:relative}
+#hood .road::before{top:55px}
 </style>
 </head>
 <body>
@@ -125,8 +127,8 @@ body{font-family:Alexandria,sans-serif;background:#ddd;display:flex;flex-directi
   <img class="store" src="store.jpg" alt="">
   <div class="tag">VIP Blogger ✦</div>
   <div class="title">
-    <small>دعوة خاصة لـ</small>
-    <h2 class="gtxt" id="bName">اسم البلوقر</h2>
+    <small>دعوة خاصة لك</small>
+    <h2 class="gtxt">مكانك محجوز</h2>
     <p>نفتح أبوابنا لك قبل الكل…<br>قهوتك وحلاك <b>علينا</b>، وجيب معك شخص تحبه</p>
   </div>
   <div class="line"></div>
@@ -170,13 +172,12 @@ body{font-family:Alexandria,sans-serif;background:#ddd;display:flex;flex-directi
 // ---- edit here ----
 const BRANCHES=[{name:'فرع ١',hood:'اسم الحي'},{name:'فرع ٢',hood:'اسم الحي'},{name:'فرع ٣',hood:'اسم الحي'}];
 const q=new URLSearchParams(location.search);
-if(q.get('name'))bName.textContent=q.get('name');
 if(q.get('day'))bDay.textContent=q.get('day');
 if(q.get('date'))bDate.textContent=q.get('date');
 if(q.get('branch'))bBranch.textContent=q.get('branch');
 if(q.get('time'))bTime.textContent=q.get('time');
 const pin='<svg viewBox="0 0 48 48"><path d="M24 45s15-14 15-26a15 15 0 0 0-30 0c0 12 15 26 15 26z" fill="#E8322B"/><circle cx="24" cy="19" r="6" fill="#fff"/></svg>';
-road.innerHTML=BRANCHES.map(b=>`<div class="pin">${pin}<b>${b.name}</b><small>${b.hood}</small></div>`).join('');
+road.innerHTML=[['☕','قهوة'],['🍰','حلا'],['🏡','لأهل البيت']].map(([e,t])=>`<div class="pin"><span class="em">${e}</span><b>${t}</b></div>`).join('');
 </script>
 </body>
 </html>

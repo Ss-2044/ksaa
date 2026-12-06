@@ -93,7 +93,7 @@ body{font-family:Cairo,sans-serif;background:#181113;display:flex;flex-wrap:wrap
       </div>
       <div class="to">إلى:<i contenteditable></i></div>
       <div class="foot">
-        <p contenteditable>أبرز البطاقة عند الاستلام<small>في أي فرع من فروعنا الثلاثة · حياك الله</small></p>
+        <p contenteditable>أبرز البطاقة عند الاستلام<small>حياك الله · الضيافة علينا</small></p>
         <div class="qr">QR</div>
       </div>
     </div>
@@ -113,8 +113,7 @@ body{font-family:Cairo,sans-serif;background:#181113;display:flex;flex-wrap:wrap
     <div class="window">
       <span class="mull" style="right:33%"></span><span class="mull" style="left:33%"></span>
       <span class="tag">دعوة صناع المحتوى</span>
-      <div class="kick">حيّاك الله يا</div>
-      <div class="name" id="kName" contenteditable>اسم البلوقر</div>
+      <div class="head" contenteditable style="font-size:84px;line-height:1.25;margin-top:20px">مكانك<br><em>محجوز عندنا</em></div>
       <div class="sub" contenteditable>تغطيتك وضيافتك مرتبة…<br>قهوة + حلا لك، ومعك شخص تحبه</div>
       <div class="info">
         <div><small id="kDay">الأحد</small><b id="kDate" contenteditable>التاريخ</b></div>
@@ -142,14 +141,18 @@ body{font-family:Cairo,sans-serif;background:#181113;display:flex;flex-wrap:wrap
   <div class="body">
     <div class="signs">
       <div class="sign"><small class="ltr">ORDER</small><b>جيراننا</b></div>
-      <div class="sign"><small class="ltr">PICK UP</small><b>٣ فروع</b></div>
+      <div class="sign"><small class="ltr">PICK UP</small><b>قهوة + حلا</b></div>
     </div>
     <div class="window">
       <span class="mull" style="right:33%"></span><span class="mull" style="left:33%"></span>
       <span class="tag">لأهل الحي 🏡</span>
       <div class="head" style="font-size:100px;line-height:1.2;margin-top:26px">حياكم عند<br><em>جاركم</em></div>
       <div class="sub" contenteditable>فنجالنا وحلانا يرحبون فيكم<br>قهوة وحلا لأهل البيت… علينا</div>
-      <div class="pins" id="kPins"></div>
+      <div class="perks" style="margin-top:40px">
+        <div class="perk"><span>☕</span>قهوة</div>
+        <div class="perk"><span>🍰</span>حلا</div>
+        <div class="perk"><span>🏡</span>لأهل البيت</div>
+      </div>
       <div class="foot">
         <p contenteditable>الجار قبل الدار<small>جيبوا هذي الدعوة معكم · صالحة ٧ أيام</small></p>
         <div class="qr">QR</div>
@@ -163,10 +166,9 @@ body{font-family:Cairo,sans-serif;background:#181113;display:flex;flex-wrap:wrap
 // عدّل الفروع هنا
 const BRANCHES=[{name:'فرع ١',hood:'اسم الحي'},{name:'فرع ٢',hood:'اسم الحي'},{name:'فرع ٣',hood:'اسم الحي'}];
 const pin='<svg viewBox="0 0 48 48"><path d="M24 45s15-14 15-26a15 15 0 0 0-30 0c0 12 15 26 15 26z" fill="#E11D2A"/><circle cx="24" cy="19" r="6" fill="#fff"/></svg>';
-kPins.innerHTML=BRANCHES.map(b=>`<div class="pin">${pin}<b>${b.name}</b><small>${b.hood}</small></div>`).join('');
+//BRANCHES.map(b=>`<div class="pin">${pin}<b>${b.name}</b><small>${b.hood}</small></div>`).join('');
 // دعوة البلوقر من الرابط: kiosk.html?name=...&day=...&date=...&branch=...&time=...
 const q=new URLSearchParams(location.search);
-if(q.get('name'))kName.textContent=q.get('name');
 if(q.get('day'))kDay.textContent=q.get('day');
 if(q.get('date'))kDate.textContent=q.get('date');
 if(q.get('branch')){kBranch.textContent=q.get('branch');kSignBranch.textContent=q.get('branch');}
