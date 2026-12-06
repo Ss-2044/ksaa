@@ -1,4 +1,5 @@
 import { VIP, PRBox, AccessPass, OrderReady, Personal } from './influencers.jsx'
+import { Spotlight, Polaroid, BigDate, Arch, MapPin, Bubbles } from './extra.jsx'
 import { HelloNeighbors, DoorHanger, Welcome, NeighborPass, Postcard } from './neighbors.jsx'
 
 const F = (key, label, ar, en, multiline = false) => ({ key, label, multiline, def: { ar, en } })
@@ -66,6 +67,35 @@ export const DESIGNS = [
     ],
   },
   {
+    id: 'spotlight', group: 'influencers', Comp: Spotlight, defaultSize: 'story',
+    title: { ar: 'تحت الأضواء', en: 'Spotlight' },
+    fields: [
+      F('kicker', 'سطر علوي', 'دعوة خاصة', 'PRIVATE INVITATION'),
+      F('headline', 'العنوان', 'شرفونا في بارت..\nفرع طويق', 'BART. IS\nCALLING YOU.', true),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
+    ],
+  },
+  {
+    id: 'polaroid', group: 'influencers', Comp: Polaroid, defaultSize: 'story',
+    title: { ar: 'صورة فورية', en: 'Polaroid' },
+    fields: [
+      F('kicker', 'سطر علوي', 'افتتاح فرع طويق', 'TUWAIQ OPENING'),
+      F('headline', 'العنوان', 'شرفونا\nفي بارت..', 'SAVE THE\nMOMENT.', true),
+      F('caption', 'تعليق الصورة', 'مكانك محجوز يا', 'Saved a spot for'),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
+    ],
+  },
+  {
+    id: 'bigdate', group: 'influencers', Comp: BigDate, defaultSize: 'story',
+    title: { ar: 'موعدنا', en: 'Big Date' },
+    fields: [
+      F('headline', 'العنوان', 'موعدنا في بارت', 'SEE YOU AT BART.'),
+      F('day', 'اليوم (رقم كبير)', '18', '18'),
+      F('month', 'الشهر', 'ديسمبر', 'DECEMBER'),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
+    ],
+  },
+  {
     id: 'hello', group: 'neighbors', Comp: HelloNeighbors, defaultSize: 'story',
     title: { ar: 'حياكم يا جيران', en: 'Hello Neighbors' },
     fields: [
@@ -116,6 +146,38 @@ export const DESIGNS = [
       F('to', 'إلى', 'أهل الحي الكرام', 'Our dear neighbors'),
       F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
       F('postmark', 'الختم', 'TUWAIQ · RIYADH · OPENING · ', 'TUWAIQ · RIYADH · OPENING · '),
+    ],
+  },
+  {
+    id: 'arch', group: 'neighbors', Comp: Arch, defaultSize: 'story',
+    title: { ar: 'نافذة الجيران', en: 'Arch Window' },
+    fields: [
+      F('kicker', 'سطر علوي', 'السلام عليكم يا جيران', 'HELLO NEIGHBORS!'),
+      F('headline', 'العنوان', 'جيراننا الأعزاء..\nحقكم علينا كبير!', 'YOUR NEW\nFAVORITE SPOT.', true),
+      F('sub', 'نص فرعي', 'شرفونا في فرع طويق والضيافة علينا', 'Come by BART. Tuwaiq — it’s on us.'),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
+    ],
+  },
+  {
+    id: 'map', group: 'neighbors', Comp: MapPin, defaultSize: 'story',
+    title: { ar: 'جارك الجديد هنا', en: 'Map Pin' },
+    fields: [
+      F('kicker', 'سطر علوي', 'فرع طويق', 'TUWAIQ'),
+      F('headline', 'العنوان', 'جاركم الجديد\nصار قريب!', 'YOUR NEW\nNEIGHBOR.', true),
+      F('home', 'نقطة البيت', 'بيتك', 'Home'),
+      F('walk', 'المسافة', 'دقايق مشي', 'A short walk'),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين علينا', 'Coffee + Dessert for two, on us'),
+    ],
+  },
+  {
+    id: 'bubbles', group: 'neighbors', Comp: Bubbles, defaultSize: 'story',
+    title: { ar: 'حياكم عند جاركم', en: 'Speech Bubbles' },
+    fields: [
+      F('headline', 'العنوان', 'حياكم\nعند جاركم', 'HELLO\nNEIGHBORS!', true),
+      F('b1', 'فقاعة ١', 'قهوة؟', 'Coffee?'),
+      F('b2', 'فقاعة ٢', 'حلا؟', 'Dessert?'),
+      F('b3', 'فقاعة ٣', 'علينا!', 'On us!'),
+      F('offer', 'العرض', 'قهوة + حلا لشخصين', 'Coffee + Dessert for two'),
     ],
   },
 ]
