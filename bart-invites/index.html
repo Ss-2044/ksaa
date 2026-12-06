@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BART. — دعوات الحملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&family=Rubik:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E8322B; --pink:#E9365F; --mag:#C92FD0; --deep:#A8102A;
+  --cream:#FBF2EC; --blush:#F7D9D4; --ink:#2A1015;
+  --grad:linear-gradient(135deg,#E8322B 0%,#E9365F 55%,#C92FD0 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Readex Pro',sans-serif;background:#f3e9e4;color:var(--ink);line-height:1.7}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 80px}
+header.top{text-align:center;padding:30px 10px 10px}
+header.top h1{font-size:30px;font-weight:700}
+header.top p{opacity:.7;font-size:15px}
+.flow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 10px}
+.flow span{background:#fff;border:1.5px solid var(--blush);border-radius:99px;padding:6px 16px;font-size:14px}
+.flow b{color:var(--red)}
+
+section.step{margin-top:56px}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font:900 20px Rubik}
+.step-head h2{font-size:23px}
+.idea{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0 22px;font-size:14.5px;border-inline-start:4px solid var(--pink)}
+.row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+
+/* logo */
+.logo{border-radius:50%;overflow:hidden;display:inline-block;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);display:block}
+.wordmark{font:900 1em Rubik;letter-spacing:-.02em}
+
+/* ---------- 1. VIP Ticket ---------- */
+.ticket{width:360px;display:flex;flex-direction:column;filter:drop-shadow(0 18px 30px rgba(168,16,42,.25))}
+.t-main{background:var(--grad);color:#fff;border-radius:22px 22px 0 0;padding:28px 26px 30px;position:relative;overflow:hidden}
+.t-main::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.08);top:-120px;left:-120px}
+.t-main .logo{width:74px;height:74px;border:3px solid rgba(255,255,255,.7)}
+.t-kicker{font-size:13px;letter-spacing:.3em;opacity:.85;margin-top:18px}
+.t-title{font-size:36px;font-weight:700;line-height:1.25;margin:4px 0 10px}
+.t-sub{font-size:15px;opacity:.95}
+.t-to{margin-top:22px;border-bottom:1.5px dashed rgba(255,255,255,.6);padding-bottom:6px;font-size:15px}
+.t-to b{font-weight:600}
+.perf{height:26px;background:var(--cream);position:relative;
+  -webkit-mask:radial-gradient(circle 13px at 0 50%,transparent 12px,#000 13px) left/51% 100% no-repeat,
+               radial-gradient(circle 13px at 100% 50%,transparent 12px,#000 13px) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 13px at 0 50%,transparent 12px,#000 13px) left/51% 100% no-repeat,
+               radial-gradient(circle 13px at 100% 50%,transparent 12px,#000 13px) right/51% 100% no-repeat}
+.perf::before{content:"";position:absolute;inset:12px 22px auto;border-top:2.5px dashed #e6b9b3}
+.t-stub{background:var(--cream);border-radius:0 0 22px 22px;padding:6px 26px 24px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.perk{background:#fff;border-radius:14px;padding:12px 4px 8px;font-size:13px;font-weight:600;color:var(--deep)}
+.perk svg{width:34px;height:34px;display:block;margin:0 auto 4px}
+.t-note{font-size:12.5px;text-align:center;margin-top:12px;opacity:.75}
+.t-code{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:12px;color:var(--deep)}
+.barcode{height:28px;width:130px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px)}
+
+/* ---------- 2. Blogger Boarding Pass ---------- */
+.pass{width:380px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(168,16,42,.22)}
+.p-top{background:var(--grad);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between}
+.p-top .logo{width:52px;height:52px;border:2px solid #fff}
+.p-top .lbl{font-size:12px;letter-spacing:.25em;opacity:.9;text-align:left}
+.p-top .lbl b{display:block;font:900 22px Rubik;letter-spacing:.02em}
+.p-route{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 6px}
+.p-city small{display:block;font-size:11px;opacity:.55}
+.p-city b{font:900 30px Rubik;color:var(--ink)}
+.p-city span{font-size:13px;font-weight:600}
+.p-path{flex:1;margin:0 14px;position:relative;height:2px;border-top:2px dashed var(--blush)}
+.p-path svg{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:28px;height:28px;background:#fff;padding:0 3px}
+.p-hello{padding:4px 22px 0;font-size:15px}
+.p-hello b{color:var(--red)}
+.p-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 8px;padding:16px 22px}
+.p-grid div small{display:block;font-size:11px;opacity:.55}
+.p-grid div b{font-size:15px}
+.p-perks{margin:0 22px;background:var(--cream);border-radius:14px;padding:10px 14px;font-size:13.5px;display:flex;justify-content:space-around;color:var(--deep);font-weight:600}
+.p-tear{border-top:2.5px dashed var(--blush);margin:18px 0 0;position:relative}
+.p-tear::before,.p-tear::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:#f3e9e4}
+.p-tear::before{right:-13px}.p-tear::after{left:-13px}
+.p-bottom{display:flex;align-items:center;gap:16px;padding:16px 22px 20px}
+.qr{width:86px;height:86px;border-radius:10px;flex:none;border:2px dashed var(--pink);display:grid;place-items:center;text-align:center;font-size:11px;color:var(--pink);background:
+  repeating-conic-gradient(#fbe3e6 0 25%,#fff 0 50%) 0 0/12px 12px}
+.qr span{background:#fff;padding:2px 4px;border-radius:4px}
+.p-bottom p{font-size:13px}
+.p-bottom a{color:var(--red);font-weight:600;word-break:break-all;text-decoration:none}
+.p-tag{font-size:11.5px;opacity:.6;margin-top:4px}
+
+.panel{background:#fff;border-radius:18px;padding:18px;width:360px;font-size:14px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.panel label{display:block;font-size:12px;opacity:.65;margin-top:8px}
+.panel input,.panel select{width:100%;font:inherit;padding:8px 10px;border:1.5px solid var(--blush);border-radius:10px;background:#fffaf8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{margin-top:12px;width:100%;border:0;border-radius:12px;padding:10px;font:600 14px 'Readex Pro';color:#fff;background:var(--grad);cursor:pointer}
+
+/* schedule */
+.sched{margin-top:28px;background:#fff;border-radius:18px;padding:18px;overflow-x:auto}
+.sched h3{font-size:17px;margin-bottom:4px}
+.sched p{font-size:13px;opacity:.7;margin-bottom:12px}
+table{width:100%;border-collapse:separate;border-spacing:6px;min-width:620px}
+th{background:var(--grad);color:#fff;border-radius:10px;padding:8px;font-size:14px}
+th small{display:block;font-weight:400;opacity:.85;font-size:11px}
+td{background:var(--cream);border-radius:10px;padding:8px 10px;vertical-align:top;font-size:13px}
+td.day{background:var(--ink);color:#fff;font-weight:600;text-align:center;width:120px}
+td.day small{display:block;font-weight:300;opacity:.75}
+td ol{padding-inline-start:18px}
+.count{display:inline-block;background:#fff;color:var(--red);border-radius:99px;padding:0 8px;font-size:11px;font-weight:700;margin-bottom:4px}
+
+/* ---------- 3. Neighbors Door Hanger ---------- */
+.hanger{width:330px;background:var(--cream);border-radius:28px 28px 22px 22px;position:relative;padding:120px 24px 24px;box-shadow:0 18px 40px rgba(168,16,42,.2);overflow:hidden}
+.hanger::before{content:"";position:absolute;top:30px;left:50%;transform:translateX(-50%);width:70px;height:70px;border-radius:50%;background:#f3e9e4;box-shadow:inset 0 0 0 5px var(--blush)}
+.hanger::after{content:"";position:absolute;top:58px;left:50%;width:4px;height:60px;background:#f3e9e4;transform:translateX(-50%)}
+.h-cut{position:absolute;top:60px;left:calc(50% - 2px);width:4px;height:58px;background:#f3e9e4}
+.h-band{position:absolute;top:0;inset-inline:0;height:22px;background:var(--grad)}
+.h-hi{text-align:center;font-size:14px;color:var(--deep);font-weight:600;letter-spacing:.1em}
+.h-title{text-align:center;font-size:40px;font-weight:700;line-height:1.15;margin:4px 0}
+.h-title em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-sub{text-align:center;font-size:14.5px;margin-bottom:12px}
+.store{width:100%;display:block;margin:6px 0 10px}
+.h-gift{background:var(--grad);color:#fff;border-radius:16px;padding:12px;text-align:center;font-size:14px}
+.h-gift b{display:block;font-size:19px}
+.branches{margin-top:14px;display:grid;gap:7px}
+.br{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px}
+.br i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--blush);color:var(--deep);display:grid;place-items:center;font-weight:700;flex:none}
+.h-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px}
+.h-foot .logo{width:44px;height:44px}
+
+.kit{max-width:560px;font-size:14px}
+.kit li{margin:6px 0}
+
+/* prompt box */
+.prompt{background:var(--ink);color:#fbeee9;border-radius:18px;padding:20px;margin-top:22px;font-size:13.5px;white-space:pre-wrap;direction:rtl;max-height:420px;overflow:auto}
+.copy{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 18px;font:600 14px 'Readex Pro';cursor:pointer;margin-top:10px}
+
+@media print{body{background:#fff}.panel,.btn,.copy,.prompt{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span class="logo" style="width:96px;height:96px"><img src="logo.jpg" alt="BART."></span>
+  <h1>حملة دعوات <span class="wordmark">BART.</span></h1>
+  <p>ثلاث دعوات، ثلاث شخصيات، وفكرة واحدة: <b>"مكانك محجوز"</b></p>
+  <div class="flow">
+    <span><b>١</b> تذكرة VIP — تُسلّم باليد</span>
+    <span><b>٢</b> بوردنق باس — للبلوقرز</span>
+    <span><b>٣</b> علّاقة باب — لأهل الحي</span>
+  </div>
+</header>
+
+<!-- ================= 1 ================= -->
+<section class="step">
+  <div class="step-head"><div class="num">1</div><h2>دعوة خاصة باليد — "تذكرة لشخصين"</h2></div>
+  <div class="idea">الفكرة: الدعوة على شكل <b>تذكرة حفلة</b> لها جزء يُقطع (الكعب). الشخص يجيبها للفرع ويقطع الكعب الكاشير = قهوة + حلا + مرافق. تُطبع على ورق مقوّى مطفي، والجزء الأحمر بطباعة لامعة.</div>
+  <div class="row">
+    <div class="ticket">
+      <div class="t-main">
+        <span class="logo"><img src="logo.jpg" alt=""></span>
+        <div class="t-kicker">INVITATION · دعوة خاصة</div>
+        <div class="t-title">مكانك محجوز<br>عندنا</div>
+        <div class="t-sub">قهوتك وحلاك علينا… وجيب معك أحد تحبه.</div>
+        <div class="t-to">إلى: <b>.................................</b></div>
+      </div>
+      <div class="perf"></div>
+      <div class="t-stub">
+        <div class="perks">
+          <div class="perk"><svg viewBox="0 0 40 40" fill="none" stroke="#E8322B" stroke-width="2.4" stroke-linecap="round"><path d="M9 15h20l-2 18a3 3 0 0 1-3 2.6H14a3 3 0 0 1-3-2.6z"/><path d="M29 18h3a3.5 3.5 0 0 1 0 7h-4"/><path d="M15 5c-1 2 1 3 0 5M21 5c-1 2 1 3 0 5"/></svg>قهوة</div>
+          <div class="perk"><svg viewBox="0 0 40 40" fill="none" stroke="#E8322B" stroke-width="2.4" stroke-linejoin="round"><path d="M6 31h28l-3-11H9z"/><path d="M9 20c2-6 6-9 11-9s9 3 11 9"/><circle cx="20" cy="8" r="2.5"/></svg>حلا</div>
+          <div class="perk"><svg viewBox="0 0 40 40" fill="none" stroke="#E8322B" stroke-width="2.4" stroke-linecap="round"><circle cx="15" cy="13" r="5"/><path d="M5 33c0-6 4-10 10-10s10 4 10 10"/><path d="M30 13v10M25 18h10"/></svg>+ شخص</div>
+        </div>
+        <div class="t-note">قدّم هذي التذكرة في أي فرع من فروعنا الثلاثة</div>
+        <div class="t-code"><span>ADMIT TWO · BART.</span><div class="barcode"></div></div>
+      </div>
+    </div>
+    <div class="kit idea" style="margin:0">
+      <b>تفاصيل التنفيذ:</b>
+      <ul style="padding-inline-start:18px">
+        <li>المقاس: ٩×٢٠ سم (مثل تذكرة الحفلات) مع تخريم بين الجزأين.</li>
+        <li>اسم الشخص يُكتب بخط اليد بقلم أبيض — يعطي إحساس شخصي.</li>
+        <li>تُسلّم داخل ظرف وردي فاتح مختوم بشعار BART.</li>
+        <li>الكعب المقطوع يرجع لكم = تعرفون مين حضر فعلاً.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="step">
+  <div class="step-head"><div class="num">2</div><h2>دعوة البلوقرز — "بوردنق باس"</h2></div>
+  <div class="idea">الفكرة: البلوقر يستلم <b>بطاقة صعود</b> رقمية باسمه: وجهته = الفرع، البوابة = الحي، الوقت = موعده. كل يوم ١٠ بلوقرز موزعين على ٣ فروع. عدّل البيانات من اللوحة وصوّر البطاقة وأرسلها له بالواتساب.</div>
+  <div class="row">
+    <div class="pass" id="pass">
+      <div class="p-top">
+        <span class="logo"><img src="logo.jpg" alt=""></span>
+        <div class="lbl">BOARDING PASS<b>BART. AIR</b></div>
+      </div>
+      <div class="p-route">
+        <div class="p-city"><small>من</small><b>YOU</b><span>وين ما كنت</span></div>
+        <div class="p-path"><svg viewBox="0 0 24 24" fill="#E9365F"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(-90 12 12)"/></svg></div>
+        <div class="p-city" style="text-align:left"><small>إلى</small><b id="pCode">BR1</b><span id="pBranch">فرع ١</span></div>
+      </div>
+      <div class="p-hello">مرحباً <b id="pName">اسم البلوقر</b>، رحلتك للذّة جاهزة ✈︎</div>
+      <div class="p-grid">
+        <div><small>اليوم</small><b id="pDay">الأحد</b></div>
+        <div><small>التاريخ</small><b id="pDate">--</b></div>
+        <div><small>وقت الصعود</small><b id="pTime">--</b></div>
+        <div><small>البوابة</small><b id="pGate">الحي</b></div>
+        <div><small>المقعد</small><b>+1</b></div>
+        <div><small>الدرجة</small><b>VIP</b></div>
+      </div>
+      <div class="p-perks"><span>☕ قهوة</span><span>🍰 حلا</span><span>👥 مرافق</span></div>
+      <div class="p-tear"></div>
+      <div class="p-bottom">
+        <div class="qr"><span>QR<br>اللوكيشن</span></div>
+        <div>
+          <p>اللوكيشن:<br><a id="pLink" href="#" target="_blank">ضع رابط قوقل ماب</a></p>
+          <div class="p-tag">صوّر لحظتك ومنشنّا <b>@bart</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>✏️ جهّز دعوة بلوقر</h3>
+      <label>اسم البلوقر</label><input id="iName" value="اسم البلوقر">
+      <label>الفرع</label>
+      <select id="iBranch"></select>
+      <div class="two">
+        <div><label>اليوم</label><select id="iDay"><option>الأحد</option><option>الإثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div>
+        <div><label>التاريخ</label><input id="iDate" placeholder="١٣ ديسمبر"></div>
+      </div>
+      <label>الوقت</label><input id="iTime" placeholder="٥:٠٠ م">
+      <hr style="border:0;border-top:1px solid var(--blush);margin:14px 0 4px">
+      <h3 style="font-size:14px">بيانات الفروع (مرة وحدة)</h3>
+      <div id="brEdit"></div>
+      <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <div class="sched">
+    <h3>📅 جدول توزيع البلوقرز (١٠ كل يوم × ٣ فروع)</h3>
+    <p>عبّي الأسماء — التوزيع المقترح ٤ / ٣ / ٣ ويتبدل الفرع اللي ياخذ ٤ كل يوم عشان العدل.</p>
+    <table id="tbl"></table>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="step">
+  <div class="step-head"><div class="num">3</div><h2>دعوة أهل الحي — "حياكم عند جاركم"</h2></div>
+  <div class="idea">الفكرة: <b>علّاقة باب</b> تُعلّق على مقبض بيوت الحي (١٠ بيوت حول كل فرع). تحس إن الجار نفسه طرق الباب. فيها الفروع الثلاثة، والبيت يختار الأقرب له.</div>
+  <div class="row">
+    <div class="hanger">
+      <div class="h-band"></div>
+      <div class="h-hi">السلام عليكم يا جيران 👋</div>
+      <div class="h-title">حياكم عند<br><em>جاركم</em></div>
+      <div class="h-sub">فتحنا جنبكم، وأول فنجال علينا.</div>
+      <svg class="store" viewBox="0 0 300 170">
+        <rect x="40" y="10" width="220" height="44" rx="4" fill="#F7D9D4" stroke="#A8102A" stroke-width="2"/>
+        <text x="80" y="42" font-family="Rubik" font-weight="900" font-size="24" fill="#E8322B">BART.</text>
+        <text x="225" y="42" font-family="Readex Pro" font-weight="700" font-size="22" fill="#E8322B" text-anchor="end" direction="rtl">بارت</text>
+        <rect x="52" y="54" width="196" height="106" fill="#FBE5E1" stroke="#A8102A" stroke-width="2"/>
+        <rect x="66" y="80" width="34" height="80" fill="#F7D9D4" stroke="#A8102A" stroke-width="2"/><circle cx="93" cy="122" r="2.5" fill="#A8102A"/>
+        <rect x="118" y="86" width="116" height="52" fill="#fff" stroke="#A8102A" stroke-width="3"/>
+        <line x1="157" y1="86" x2="157" y2="138" stroke="#A8102A" stroke-width="2"/><line x1="196" y1="86" x2="196" y2="138" stroke="#A8102A" stroke-width="2"/>
+        <rect x="122" y="66" width="36" height="13" rx="3" fill="#E8322B"/><text x="140" y="76" font-size="7" fill="#fff" text-anchor="middle" font-family="Readex Pro">ORDER</text>
+        <rect x="192" y="66" width="38" height="13" rx="3" fill="#E8322B"/><text x="211" y="76" font-size="7" fill="#fff" text-anchor="middle" font-family="Readex Pro">PICK UP</text>
+        <circle cx="105" cy="57" r="3" fill="#fff"/><circle cx="200" cy="57" r="3" fill="#fff"/>
+        <line x1="20" y1="160" x2="280" y2="160" stroke="#A8102A" stroke-width="2"/>
+      </svg>
+      <div class="h-gift"><b>قهوة + حلا لأهل البيت</b>علّقوا هذي الدعوة وجيبوها معكم للفرع</div>
+      <div class="branches" id="hBranches"></div>
+      <div class="h-foot"><span>الدعوة صالحة لـ ٧ أيام</span><span class="logo"><img src="logo.jpg" alt=""></span></div>
+    </div>
+    <div class="kit idea" style="margin:0">
+      <b>تفاصيل التنفيذ:</b>
+      <ul style="padding-inline-start:18px">
+        <li>المقاس: ١٠×٢٥ سم بفتحة دائرية تعلق على مقبض الباب.</li>
+        <li>الوجه الخلفي: "كنا نبي نسلم عليكم، بس ما كنتم موجودين 😄" + كود خصم.</li>
+        <li>يوزعها موظف بزي الفرع، ويفضّل العصر قبل الافتتاح بيوم.</li>
+        <li>١٠ علاقات لكل فرع = ٣٠ بيت، رقّمها عشان تتابع كم بيت حضر.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Prompt ================= -->
+<section class="step">
+  <div class="step-head"><div class="num">✦</div><h2>برومبت جاهز لـ Claude (لو تبي يطوّر التصميم)</h2></div>
+  <div class="prompt" id="prompt">صمم لي ٣ دعوات لحملة افتتاح براند قهوة وحلا اسمه BART. (بارت) — مرفق الشعار وصورة الفرع.
+الهوية: تدرّج أحمر ← وردي ← بنفسجي (#E8322B ← #E9365F ← #C92FD0)، خلفيات كريمي (#FBF2EC) ووردي فاتح (#F7D9D4)، خط عريض أبيض للشعار، خط عربي حديث (Readex Pro). أبي الطابع مرح وحديث ونظيف.
+
+١) دعوة خاصة تُسلّم باليد على شكل "تذكرة لشخصين" لها كعب يُقطع:
+- العنوان: "مكانك محجوز عندنا"
+- قهوة + حلا + مرافق، مع مكان لكتابة الاسم بخط اليد، وباركود زخرفي.
+
+٢) دعوة البلوقرز على شكل "بوردنق باس" (BART. AIR):
+- من: YOU ← إلى: كود الفرع، البوابة = الحي، المقعد = +1، الدرجة = VIP
+- حقول: اسم البلوقر، الفرع، اليوم، التاريخ، الوقت، رابط اللوكيشن + QR
+- ١٠ بلوقرز كل يوم موزعين على ٣ فروع (٤/٣/٣)، وأبي جدول توزيع.
+- خلّها قابلة للتعديل بفورم عشان أطلع دعوة لكل بلوقر.
+
+٣) دعوة أهل الحي على شكل "علّاقة باب":
+- العنوان: "حياكم عند جاركم"
+- رسم بسيط للفرع، "قهوة + حلا لأهل البيت"، وأسماء الفروع الثلاثة وأحيائها.
+
+المقاس للجوال (٩:١٦) وجاهزة للطباعة، بصفحة HTML واحدة.</div>
+  <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('prompt').innerText);this.textContent='تم النسخ ✓'">نسخ البرومبت</button>
+</section>
+
+</div>
+
+<script>
+const branches=[
+  {name:'فرع ١',code:'BR1',hood:'اسم الحي',link:''},
+  {name:'فرع ٢',code:'BR2',hood:'اسم الحي',link:''},
+  {name:'فرع ٣',code:'BR3',hood:'اسم الحي',link:''}
+];
+const days=[{d:'الأحد',dt:'التاريخ'},{d:'الإثنين',dt:'التاريخ'},{d:'الثلاثاء',dt:'التاريخ'}];
+const $=id=>document.getElementById(id);
+
+function renderBranchEditor(){
+  $('brEdit').innerHTML=branches.map((b,i)=>`
+    <div class="two"><div><label>اسم فرع ${i+1}</label><input data-i="${i}" data-k="name" value="${b.name}"></div>
+    <div><label>الحي</label><input data-i="${i}" data-k="hood" value="${b.hood}"></div></div>
+    <label>رابط اللوكيشن</label><input data-i="${i}" data-k="link" value="${b.link}" placeholder="https://maps.app.goo.gl/...">`).join('');
+  $('brEdit').querySelectorAll('input').forEach(el=>el.oninput=()=>{branches[el.dataset.i][el.dataset.k]=el.value;refresh(false)});
+}
+function refresh(rebuildSelect=true){
+  const sel=$('iBranch'),cur=sel.value||0;
+  sel.innerHTML=branches.map((b,i)=>`<option value="${i}">${b.name} — ${b.hood}</option>`).join('');
+  sel.value=cur;
+  const b=branches[sel.value];
+  $('pName').textContent=$('iName').value||'اسم البلوقر';
+  $('pBranch').textContent=b.name;$('pCode').textContent=b.code;$('pGate').textContent=b.hood;
+  $('pDay').textContent=$('iDay').value;
+  $('pDate').textContent=$('iDate').value||'--';
+  $('pTime').textContent=$('iTime').value||'--';
+  const l=$('pLink');l.textContent=b.link||'ضع رابط قوقل ماب';l.href=b.link||'#';
+  $('hBranches').innerHTML=branches.map((b,i)=>`<div class="br"><i>${i+1}</i><div><b>${b.name}</b> — ${b.hood}</div></div>`).join('');
+  // schedule: 4/3/3 rotating
+  let n=1, rows='';
+  days.forEach((d,di)=>{
+    rows+=`<tr><td class="day">${d.d}<small>${d.dt}</small></td>`;
+    branches.forEach((b,bi)=>{
+      const cnt=(bi===di%3)?4:3;
+      let li='';for(let k=0;k<cnt;k++)li+=`<li>بلوقر ${n++}</li>`;
+      rows+=`<td><span class="count">${cnt} بلوقرز</span><ol>${li}</ol></td>`;
+    });
+    rows+='</tr>';
+  });
+  $('tbl').innerHTML=`<tr><th>اليوم</th>${branches.map(b=>`<th>${b.name}<small>${b.hood}</small></th>`).join('')}</tr>`+rows;
+}
+['iName','iBranch','iDay','iDate','iTime'].forEach(id=>$(id).addEventListener('input',()=>refresh()));
+renderBranchEditor();refresh();
+</script>
+</body>
+</html>
