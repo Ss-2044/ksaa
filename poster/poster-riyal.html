@@ -7,26 +7,26 @@ html,body{width:1080px;height:1350px;background:#000;overflow:hidden}
 .photo{position:absolute;left:0;top:0;width:1080px;height:1410px;object-fit:cover;filter:contrast(1.08) saturate(1.1)}
 .l{position:absolute;inset:0;pointer-events:none}
 /* coin spotlight (coin sits ~236,687) */
-.spot{background:radial-gradient(circle 150px at 236px 687px,rgba(255,214,120,.38),rgba(170,90,255,.16) 45%,transparent 72%);mix-blend-mode:screen}
+.spot{background:radial-gradient(circle 150px at 236px 687px,rgba(200,170,255,.40),rgba(150,110,230,.18) 45%,transparent 72%);mix-blend-mode:screen}
 .ring{position:absolute;left:236px;top:687px;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
- border:2.5px solid rgba(255,215,130,.9);box-shadow:0 0 22px rgba(255,200,100,.7),inset 0 0 18px rgba(255,200,100,.35)}
-.ring2{width:210px;height:210px;margin:-105px 0 0 -105px;border:1.5px dashed rgba(255,225,160,.55);box-shadow:none}
-.lbl{position:absolute;left:330px;top:600px;font-family:Alexandria;font-weight:800;font-size:28px;color:#ffe3a3;
- padding:6px 18px;border-radius:30px;background:rgba(20,8,35,.72);border:1.5px solid rgba(255,215,130,.7);text-shadow:0 0 10px rgba(0,0,0,.8)}
-.lbl:before{content:"";position:absolute;right:100%;top:50%;width:46px;height:2px;background:linear-gradient(270deg,rgba(255,215,130,.9),transparent)}
+ border:2.5px solid rgba(205,180,255,.95);box-shadow:0 0 22px rgba(180,140,255,.75),inset 0 0 18px rgba(180,140,255,.35)}
+.ring2{width:210px;height:210px;margin:-105px 0 0 -105px;border:1.5px dashed rgba(215,195,255,.6);box-shadow:none}
+.lbl{position:absolute;left:330px;top:600px;font-family:Alexandria;font-weight:800;font-size:28px;color:#e6dbff;
+ padding:6px 18px;border-radius:30px;background:rgba(20,8,35,.72);border:1.5px solid rgba(200,175,255,.75);text-shadow:0 0 10px rgba(0,0,0,.8)}
+.lbl:before{content:"";position:absolute;right:100%;top:50%;width:46px;height:2px;background:linear-gradient(270deg,rgba(200,175,255,.9),transparent)}
 .top{background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 16%)}
-.bot{background:linear-gradient(to top,rgba(14,5,24,.98) 0%,rgba(20,8,34,.9) 18%,rgba(20,8,34,0) 40%)}
+.bot{background:linear-gradient(to top,rgba(22,12,40,.98) 0%,rgba(34,20,62,.9) 18%,rgba(34,20,62,0) 40%)}
 .vign{background:radial-gradient(ellipse 82% 78% at 50% 48%,transparent 55%,rgba(0,0,0,.55))}
 .neo{position:absolute;top:34px;right:40px;height:110px;z-index:5;filter:brightness(1.15) drop-shadow(0 0 10px rgba(0,0,0,.95))}
 .txt{position:absolute;left:0;right:0;bottom:42px;text-align:center;z-index:5}
-.kick{display:inline-block;font-family:Alexandria;font-weight:700;font-size:30px;color:#14081f;background:linear-gradient(90deg,#f7d98b,#e0a93b);padding:4px 26px;border-radius:8px;margin-bottom:6px}
+.kick{display:inline-block;font-family:Alexandria;font-weight:700;font-size:30px;color:#1d1036;background:linear-gradient(90deg,#d9c8ff,#a98ce6);padding:4px 26px;border-radius:8px;margin-bottom:6px}
 .h1{font-family:Lalezar;font-weight:400;font-size:150px;line-height:1.12;
- background:linear-gradient(180deg,#fff6dc 0%,#f5cf6e 45%,#b9801f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
- filter:drop-shadow(0 0 22px rgba(255,190,80,.45)) drop-shadow(0 4px 0 rgba(0,0,0,.6))}
+ background:linear-gradient(180deg,#f6f0ff 0%,#c9b3f5 45%,#8a68cf 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 22px rgba(170,130,255,.5)) drop-shadow(0 4px 0 rgba(0,0,0,.6))}
 .row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:2px}
-.row i{display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,#e9c77a)}
-.row i:last-child{background:linear-gradient(270deg,transparent,#e9c77a)}
-.h3{font-family:Alexandria;font-weight:800;font-size:46px;line-height:1.5;padding:2px 0 8px;background:linear-gradient(180deg,#fff,#d9c9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row i{display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,#c7b2f2)}
+.row i:last-child{background:linear-gradient(270deg,transparent,#c7b2f2)}
+.h3{font-family:Alexandria;font-weight:800;font-size:46px;line-height:1.5;padding:2px 0 8px;background:linear-gradient(180deg,#fff,#d8cbf5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .src{margin-top:4px;font-size:20px;font-weight:700;color:rgba(255,255,255,.55)}
 canvas{position:absolute;inset:0;mix-blend-mode:screen}
 </style></head><body><div class="p">
@@ -45,6 +45,6 @@ canvas{position:absolute;inset:0;mix-blend-mode:screen}
 <script>
 let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;const c=document.getElementById('c').getContext('2d');
 for(let i=0;i<200;i++){const x=R()*1080,y=R()*1350,r=R()*2+.4,gold=R()<.65;
- const g=c.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,gold?`rgba(255,215,130,${.2+R()*.5})`:`rgba(200,150,255,${.2+R()*.5})`);g.addColorStop(1,'rgba(0,0,0,0)');
+ const g=c.createRadialGradient(x,y,0,x,y,r*3);g.addColorStop(0,gold?`rgba(215,195,255,${.2+R()*.5})`:`rgba(170,130,255,${.2+R()*.5})`);g.addColorStop(1,'rgba(0,0,0,0)');
  c.fillStyle=g;c.beginPath();c.arc(x,y,r*3,0,7);c.fill();}
 </script></body></html>
