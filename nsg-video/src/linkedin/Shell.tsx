@@ -23,6 +23,10 @@ export type Episode = {
   volume?: number;
   trimBefore?: number;
   source: string;
+  // optional series identity (defaults: «من المدار», starfield background)
+  seriesAr?: string;
+  followAr?: string;
+  Bg?: React.FC;
 };
 
 export const episodeFrames = (e: Episode) => HOOK + e.beats.length * BEAT + OUTRO;
@@ -32,11 +36,11 @@ export const Stage: React.FC<{children: React.ReactNode}> = ({children}) => (
   <div style={{position: 'absolute', top: 420, left: 60, width: 960, height: 620, borderRadius: 36, overflow: 'hidden', background: 'rgba(255,255,255,0.05)', border: '1.5px solid rgba(255,255,255,0.18)'}}>{children}</div>
 );
 
-const Header: React.FC<{n: string; idx: number; total: number}> = ({n, idx, total}) => (
+const Header: React.FC<{n: string; idx: number; total: number; series: string}> = ({n, idx, total, series}) => (
   <div style={{position: 'absolute', top: 60, left: 60, right: 60, display: 'flex', flexDirection: 'row-reverse', justifyContent: 'space-between', alignItems: 'center'}}>
     <div style={{display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', gap: 16}}>
       <div dir="rtl" style={{fontFamily: fonts.ar, fontWeight: 700, fontSize: 34, color: '#fff'}}>
-        من المدار
+        {series}
       </div>
       <div style={{fontFamily: fonts.en, fontWeight: 700, fontSize: 18, letterSpacing: '0.25em', color: NAVY, background: '#fff', padding: '6px 14px', borderRadius: 8}}>EP {n}</div>
     </div>
@@ -110,7 +114,7 @@ const OutroView: React.FC<{e: Episode}> = ({e}) => {
       <div style={{width: 140, height: 3, background: '#fff', margin: '60px 0'}} />
       <Img src={staticFile('nsg-logo.png')} style={{width: 360, opacity: p}} />
       <div dir="rtl" style={{fontFamily: fonts.ar, fontSize: 32, color: 'rgba(255,255,255,0.8)', marginTop: 40}}>
-        تابعونا لحلقات «من المدار»
+        {e.followAr ?? 'تابعونا لحلقات «من المدار»'}
       </div>
       <div style={{position: 'absolute', bottom: 40, left: 60, right: 60, textAlign: 'center', fontFamily: fonts.en, fontSize: 16, color: 'rgba(255,255,255,0.5)', lineHeight: 1.5}}>{e.source}</div>
     </AbsoluteFill>
@@ -124,7 +128,7 @@ export const EpisodeShell: React.FC<{e: Episode}> = ({e}) => {
   const idx = frame < HOOK ? 0 : Math.min(e.beats.length + 1, 1 + Math.floor((frame - HOOK) / BEAT));
   return (
     <AbsoluteFill>
-      <Background />
+      {e.Bg ? <e.Bg /> : <Background />}
       <Sequence durationInFrames={HOOK} name="hook">
         <HookView e={e} />
       </Sequence>
@@ -136,7 +140,7 @@ export const EpisodeShell: React.FC<{e: Episode}> = ({e}) => {
       <Sequence from={HOOK + e.beats.length * BEAT} name="outro">
         <OutroView e={e} />
       </Sequence>
-      <Header n={e.n} idx={idx} total={e.beats.length + 2} />
+      <Header n={e.n} idx={idx} total={e.beats.length + 2} series={e.seriesAr ?? 'من المدار'} />
       <Audio
         src={staticFile(e.music)}
         trimBefore={Math.round((e.trimBefore ?? 0) * fps)}
