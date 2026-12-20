@@ -26,6 +26,7 @@
 | `public/space/dust-*.jpg` | PIA04360 | Elevated dust over the Middle East — NASA Terra MISR (NASA/JPL) |
 | `public/space/gulf-dust-iss.jpg` | iss040e113700 | Dust storm over the Persian Gulf — ISS Expedition 40 crew |
 | `public/space/redsea-dust-iss.jpg` | iss036e011050 | Dust plume over the Red Sea — ISS Expedition 36 crew (downloaded) |
+| `public/space/asir-dem-dark.png`, `asir-streams.png` | — | rendered from the AWS Terrain Tiles DEM (drainage via Priority-Flood + D8) |
 | `public/space/cloud-shadows.jpg` | GSFC_20171208_Archive_e001930 | crop of the Landsat 7 Empty Quarter scene |
 
 ## Earth textures (Design C globe)
