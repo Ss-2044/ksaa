@@ -6,7 +6,7 @@ const open=async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('pageerror',e=>{console.error(e);process.exit(1)});
   await p.goto('file://'+path.resolve(DIR,'ad.html'));const info=await p.evaluate(()=>window.ready);if(process.env.VERBOSE)console.log(info);
-  return{b,shot:async(t,f)=>{await p.evaluate(t=>render(t),t);await p.screenshot({type:'png',path:f})}};
+  return{b,p,shot:async(t,f)=>{await p.evaluate(t=>render(t),t);await p.screenshot({type:'png',path:f})}};
 };
 (async()=>{
   if(process.argv[2]==='--times'){
@@ -15,12 +15,17 @@ const open=async()=>{
     return b.close();
   }
   // Every frame is a pure function of time, so frames are shared out between browsers.
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ad-frames-')),total=TL.DUR*TL.FPS;let next=0;
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ad-frames-')),total=TL.DUR*TL.FPS,png=i=>path.join(dir,String(i).padStart(4,'0')+'.png');let next=0;
+  // An ad may define frameKey(t): frames with equal keys are identical and drawn once.
+  const first=new Map(),copies=[],todo=[];
+  {const{b,p}=await open(),keys=await p.evaluate(ts=>window.frameKey?ts.map(t=>window.frameKey(t)):null,Array.from({length:total},(_,i)=>i/TL.FPS));await b.close();
+   for(let i=0;i<total;i++){const k=keys?keys[i]:i;if(first.has(k))copies.push([first.get(k),i]);else{first.set(k,i);todo.push(i)}}}
   await Promise.all(Array.from({length:Math.min(4,os.cpus().length)},async()=>{
     const{b,shot}=await open();
-    while(next<total){const i=next++;await shot(i/TL.FPS,path.join(dir,String(i).padStart(4,'0')+'.png'))}
+    while(next<todo.length){const i=todo[next++];await shot(i/TL.FPS,png(i))}
     await b.close();
   }));
+  for(const[from,to]of copies)fs.linkSync(png(from),png(to));
   const a=process.argv[3],ff=spawn('ffmpeg',['-y','-loglevel','error','-framerate',TL.FPS,'-i',path.join(dir,'%04d.png'),...(a?['-i',a]:[]),
     '-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','13','-tune','grain','-profile:v','high',
     '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',...(a?['-c:a','aac','-b:a','256k']:[]),
