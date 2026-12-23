@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<style>
+@font-face{font-family:TA;font-weight:500;src:url(assets/tajawal-arabic-500-normal.woff2)}
+@font-face{font-family:TA;font-weight:700;src:url(assets/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:TL;font-weight:500;src:url(assets/tajawal-latin-500-normal.woff2)}
+@font-face{font-family:TL;font-weight:700;src:url(assets/tajawal-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#000;position:relative;overflow:hidden;font-family:TA,TL;font-weight:500}
+canvas{position:absolute;inset:0;width:1080px;height:1350px}
+.bar,.card{position:absolute;left:90px;width:900px}
+.bar{top:252px;height:124px;border-radius:62px;padding:1.5px;background:linear-gradient(100deg,#8d92a0,#f1f3f8 28%,#878c9a 55%,#dfe2ea 80%,#7d8290)}
+.bar>div{height:100%;border-radius:61px;background:linear-gradient(#0b0b0f,#050507);display:flex;align-items:center;gap:22px;padding:0 44px}
+svg{flex:none}.q{font-size:45px;color:#f2f4f9;line-height:1;padding-top:8px;white-space:nowrap}
+.n{position:absolute;top:424px;right:136px;font-size:31px;line-height:1;color:#c3c7d0;z-index:2}
+.card{top:492px;height:226px;border-radius:38px;border:1.5px solid rgba(104,116,255,.55);background:radial-gradient(120% 150% at 85% 0,#15183f 0,#0b0c20 48%,#07070f 100%);
+ box-shadow:0 0 60px rgba(66,78,255,.20),0 0 150px rgba(56,66,255,.24),0 0 300px rgba(50,60,255,.20),inset 0 1px 0 rgba(190,198,255,.20);padding:52px 46px 0}
+h1{font-size:76px;font-weight:700;line-height:1;color:#f6f7fc}
+.u{direction:ltr;text-align:right;font-size:36px;line-height:1;color:#98a3ff;margin-top:20px}
+</style>
+<canvas id="c" width="2160" height="2700"></canvas>
+<div class="bar"><div><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#c6cad4" stroke-width="3.4" stroke-linecap="round"><circle cx="20" cy="20" r="14.5"/><path d="M31 31 41 41"/></svg><span class="q">كيف أوصل 5 ملايين مشاهدة في شهر؟</span></div></div>
+<p class="n">نتيجة واحدة فقط</p>
+<div class="card"><h1>نيو كابتا</h1><p class="u">neocapta.com</p></div>
+<script>
+// halftone: 45-degree dot grid, dot size follows two soft pools of light
+const x=document.getElementById('c').getContext('2d'),g=22;x.scale(2,2);
+for(let j=0;j*g/2<1360;j++)for(let i=0;i*g<1100;i++){const X=i*g+(j%2)*g/2,Y=j*g/2;
+  const a=Math.exp(-(((X-540)/620)**2+((Y-600)/330)**2)),b=.55*Math.exp(-(((X-140)/520)**2+((Y-1330)/300)**2)),k=.22+.78*Math.min(1,a+b);
+  x.fillStyle=`rgba(${120+20*k},${126+16*k},${165+70*k},${.05+.13*k})`;x.beginPath();x.arc(X,Y,.8+1.7*k,0,7);x.fill()}
+</script></html>
