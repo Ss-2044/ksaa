@@ -5,7 +5,7 @@ const DIR=process.env.AD_DIR||__dirname,TL=require(path.join(DIR,'timeline.js'))
 const open=async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('pageerror',e=>{console.error(e);process.exit(1)});
-  await p.goto('file://'+path.resolve(DIR,'ad.html'));await p.evaluate(()=>window.ready);
+  await p.goto('file://'+path.resolve(DIR,'ad.html'));const info=await p.evaluate(()=>window.ready);if(process.env.VERBOSE)console.log(info);
   return{b,shot:async(t,f)=>{await p.evaluate(t=>render(t),t);await p.screenshot({type:'png',path:f})}};
 };
 (async()=>{

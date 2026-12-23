@@ -1,0 +1,135 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:TA;src:url(assets/tajawal-arabic-900-normal.woff2)}
+@font-face{font-family:TL9;src:url(assets/tajawal-latin-900-normal.woff2)}
+@font-face{font-family:SC;src:url(assets/noto-sans-sc-900-subset.woff2)}
+html,body{margin:0;background:#000}canvas{display:block;position:absolute;left:0;top:0}
+</style><canvas id="gl" width="1080" height="1920"></canvas><canvas id="ov" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+const W=1080,H=1920,CX=540,CY=960,TH=720,gl=document.getElementById('gl').getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false});
+const ov=document.getElementById('ov').getContext('2d'),logo=new Image();
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d',{willReadFrequently:true})]};
+const F='TA,TL9,SC';
+// Each layer: lines of [text, relative size, baseline], then the ink box is scaled to `w` or `h` and centred.
+const LAYERS=[
+  {rtl:1,lines:[['خمسة',1,0],['ملايين',1,.92]],w:800,h:455},
+  {lines:[['Five',1,0],['Million',1,.90]],font:1},
+  {lines:[['Cinq',1,0],['millions',1,.90]],w:860,h:470},
+  {lines:[['五百万',1,0]],w:836,h:470},
+  {lines:[['5,000,000',1,0]],w:880,h:470,label:'مشاهدة'},
+  {rtl:1,lines:[['بكل اللغات..',1,0]],w:840,h:300},
+  {rtl:1,lines:[['وصلنا.',1,0]],w:640,h:300},
+];
+function ink(L,fs){
+  const[,x]=mk(8,8);let a=1e9,b=-1e9,l=1e9,r=-1e9;x.direction=L.rtl?'rtl':'ltr';x.textAlign='center';
+  for(const[s,k,y]of L.lines){x.font=`${fs*k}px ${F}`;const m=x.measureText(s);a=Math.min(a,y*fs-m.actualBoundingBoxAscent);b=Math.max(b,y*fs+m.actualBoundingBoxDescent);l=Math.min(l,-m.actualBoundingBoxLeft);r=Math.max(r,m.actualBoundingBoxRight)}
+  return{a,b,l,r};
+}
+const size=L=>{const m=ink(L,200);return 200*Math.min(L.w/(m.r-m.l),L.h/(m.b-m.a))};
+function layer(L){                               // R silver face, G full glyph, B wide glow
+  const fs=L.font?size(LAYERS[2]):size(L),m=ink(L,fs),oy=TH/2-(m.a+m.b)/2;
+  const draw=(c,d)=>{c.direction=L.rtl?'rtl':'ltr';c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#fff';
+    for(const[s,k,y]of L.lines){c.font=`${fs*k}px ${F}`;const q=c.measureText(s);c.fillText(s,CX+(q.actualBoundingBoxLeft-q.actualBoundingBoxRight)/2+d,oy+y*fs+d)}
+    if(L.label){c.direction='rtl';c.font=`92px ${F}`;c.fillText(L.label,CX+d,oy+m.b+124+d)}};
+  const[c0,a]=mk(W,TH),[c1,b]=mk(W,TH),[c2,g]=mk(W,TH);
+  draw(b,0);a.drawImage(c1,3,3);a.globalCompositeOperation='destination-in';a.drawImage(c1,0,0);
+  g.filter='blur(34px)';g.drawImage(c1,0,0);g.filter='blur(12px)';g.globalAlpha=.55;g.globalCompositeOperation='lighter';g.drawImage(c1,0,0);
+  const o=new Uint8Array(W*TH*4),A=a.getImageData(0,0,W,TH).data,B=b.getImageData(0,0,W,TH).data,G=g.getImageData(0,0,W,TH).data;
+  for(let i=3;i<o.length;i+=4){o[i-3]=A[i];o[i-2]=B[i];o[i-1]=G[i];o[i]=255}
+  L.info={fs:Math.round(fs),w:Math.round(m.r-m.l),h:Math.round(m.b-m.a),top:(oy+m.a)/TH,bot:(oy+m.b)/TH};return o;
+}
+const VS=`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0,1);}`;
+const FS=`#version 300 es
+precision highp float;precision highp sampler2DArray;out vec4 o;uniform sampler2DArray tex;
+const int M=64;
+uniform int n;uniform float P0[M],P1[M];uniform vec4 pan[2];   // cy, half height, mode, gain
+uniform vec2 str;uniform float zoom,band,boom,boomR;
+const float D=1900.;
+float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+int lay(int f,float mode){if(mode<.5)return f<0?-1:f%4;return f==1?int(mode):-1;}
+vec3 panel(vec2 q,vec4 c,float p,float streak){
+  float h=c.y;q.y-=c.x;float r=h;if(abs(q.y)>h*1.7)return vec3(0);
+  float f0=floor(p+.5);vec3 col=vec3(0);
+  for(int k=-1;k<=1;k++){
+    float f=f0+float(k),a=(p-f)*1.5707963,ca=cos(a),sa=sin(a);           // y down; face rises as p grows
+    vec2 nn=vec2(-sa,ca),tg=vec2(ca,sa);vec2 C=vec2(0.,-r),O=vec2(0.,D),d=vec2(q.y,-D);
+    float den=dot(nn,d);if(den>=-1e-3)continue;float t=(r-dot(nn,O-C))/den;
+    float s=dot(tg,O+d*t-C);if(abs(s)>h)continue;float x=q.x*t;
+    float lit=pow(max(ca,0.),1.5),edge=smoothstep(h,h-46.,abs(s));
+    int L=lay(int(f),c.z);
+    if(L>=0&&abs(x)<540.){
+      vec3 m=texture(tex,vec3((x+540.)/1080.,(s+360.)/720.,float(L))).rgb;
+      float v=s/h;float sil=mix(1.,.80,smoothstep(-.55,.75,v));
+      vec3 face=vec3(.955,.965,1.)*sil+vec3(1.)*.35*exp(-pow((v+sa*3.2)*5.,2.))*min(1.,abs(sa)*4.);
+      col+=lit*(face*m.r+vec3(.34,.40,1.)*max(m.g-m.r,0.)*1.05+vec3(.17,.21,.95)*m.b*.42*(1.-m.g)*edge);
+    }
+    // light caught on the prism edge
+    float e=h-abs(s);float fall=exp(-pow(x/520.,2.));
+    col+=streak*fall*(vec3(.36,.42,1.)*exp(-e*e/40.)*4.2+vec3(.22,.27,1.)*exp(-e/20.)*.75)*abs(sin(2.*a));
+  }
+  return col*c.w;
+}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,1920.-gl_FragCoord.y),q=(px-vec2(540.,960.));
+  float R=length(q);vec3 col=vec3(0);
+  if(abs(q.y)<620.)for(int i=0;i<n;i++){vec2 z=q/zoom;
+    if(pan[0].w>0.)col+=panel(z,pan[0],P0[i],str.x);if(pan[1].w>0.)col+=panel(z,pan[1],P1[i],str.y);}
+  col/=float(n);
+  if(band>0.){float y=q.y/150.,fx=exp(-pow(q.x/500.,4.));
+    vec3 b=vec3(.24,.29,1.)*exp(-y*y*1.1)*.62+vec3(.62,.68,1.)*exp(-pow(q.y/34.,2.))*.42;col=mix(col,b*fx+col*.25,band);}
+  float glow=boom*(.30*exp(-R*R/300000.)),ring=boom*exp(-pow((R-boomR)/210.,2.));
+  float P=15.,row=floor(px.y/P);vec2 c=vec2(mod(px.x+mod(row,2.)*P*.5,P),mod(px.y,P))-P*.5;
+  float dt=clamp(2.6-length(c),0.,1.);
+  col+=vec3(.27,.31,1.)*glow+dt*(vec3(.021,.022,.034)*(.45+.55*exp(-R*R/500000.))+vec3(.30,.34,1.)*(ring*.5+glow*.9)*.8);
+  float ns=h21(gl_FragCoord.xy)+h21(gl_FragCoord.xy+71.7)-1.;
+  col+=ns/255.*min(1.,max(col.r,max(col.g,col.b))*160.);
+  o=vec4(col,1);
+}`;
+let U;
+function setup(){
+  const pr=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+  gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+  U=k=>gl.getUniformLocation(pr,k);
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY,gl.createTexture());gl.texStorage3D(gl.TEXTURE_2D_ARRAY,11,gl.RGBA8,W,TH,LAYERS.length);
+  LAYERS.forEach((L,i)=>gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,W,TH,1,gl.RGBA,gl.UNSIGNED_BYTE,layer(L)));
+  gl.generateMipmap(gl.TEXTURE_2D_ARRAY);gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D_ARRAY,k,gl.CLAMP_TO_EDGE);
+}
+const {SPIN,STOP,FADE,L1,L2,FLIP,LOGO,snap,rotor}=TL,HH=330;
+function render(t){
+  ov.clearRect(0,0,W,H);
+  let a=[0,HH,0,0],b=[0,HH,0,0],f0=()=>1,f1=()=>1,zoom=1,band=0,boom=0,boomR=0;
+  const sh=t>SPIN?1/36:1/60;
+  if(t<STOP){                                     // language rotor
+    a=[0,HH,0,1];f0=rotor;
+    const u=cl(t/.2);zoom=1+.2*Math.pow(1-u,2.2)-.018*Math.sin(cl((t-.2)/.18)*Math.PI);
+    boom=.16*ss(.08,.2,t)*Math.exp(-Math.max(0,t-.2)*4);boomR=Math.max(0,t-.15)*1100;band=.92*ss(5.32,5.66,t);
+  }else if(t<L1){                                 // hard stop on the number
+    const h=t-STOP;a=[0,HH,4,1-ss(FADE,L1-.03,t)];f0=q=>1-.10*Math.pow(1-cl((q-STOP)/.07),2);
+    zoom=1+.10*Math.exp(-h*16)-.012*Math.sin(cl((h-.1)/.2)*Math.PI);boom=Math.exp(-h*3.2)*(1-ss(FADE,L1,t));boomR=h*1500;
+  }else if(t<LOGO){                               // closing line, two beats
+    a=[-105,126,5,1];f0=q=>snap((q-L1)/FLIP);
+    if(t>=L2){b=[128,150,6,1];f1=q=>snap((q-L2)/FLIP);const h=t-L2-.13;if(h>0){boom=.22*Math.exp(-h*3.5);boomR=h*1300}}
+  }
+  const sp=f=>Math.abs(f(t+sh)-f(t)),m=Math.max(sp(f0),b[3]?sp(f1):0),n=m<.002?1:Math.min(48,Math.max(12,Math.ceil(m*200)));
+  const A=new Float32Array(64),B=new Float32Array(64);for(let i=0;i<n;i++){const q=n===1?t:t+sh*(i+.5)/n;A[i]=f0(q);B[i]=f1(q)}
+  gl.uniform1i(U('n'),n);gl.uniform1fv(U('P0'),A);gl.uniform1fv(U('P1'),B);gl.uniform4fv(U('pan'),[...a,...b]);
+  gl.uniform2f(U('str'),1.25*cl(sp(f0)*6)*(1-band),1.25*cl(sp(f1)*6));
+  for(const[k,v]of Object.entries({zoom,band,boom,boomR}))gl.uniform1f(U(k),v);
+  gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
+  if(t>=LOGO-1e-6){                               // supplied pixels, uniform scale, centred on artwork bounds
+    const s=780/958,w=1254*s;ov.imageSmoothingQuality='high';ov.drawImage(logo,CX-615*s,CY-680.5*s,w,w);
+    ov.direction='ltr';ov.textAlign='center';ov.font=`68px ${F}`;ov.fillStyle='#e4e7f0';ov.fillText('neocapta.com',CX,1376);
+  }
+}
+document.getElementById('ov').style.mixBlendMode='lighten';
+window.ready=(async()=>{
+  logo.src='../five-million/assets/neo-capta-logo.jpg';await logo.decode();
+  await Promise.all([document.fonts.load('50px TA','خمسة'),document.fonts.load('50px TL9','Five5'),document.fonts.load('50px SC','五百万')]);
+  setup();return LAYERS.map(L=>JSON.stringify(L.info)).join('\n');
+})();
+</script>
