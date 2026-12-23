@@ -25,7 +25,7 @@ h1{font-size:76px;font-weight:700;line-height:1;color:#f6f7fc}
 // halftone: 45-degree dot grid, dot size follows two soft pools of light
 const x=document.getElementById('c').getContext('2d'),g=22,im=x.createImageData(2160,2700),d=im.data;let sd=5;const R=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296;
 for(let p=0,Y=0;Y<2700;Y++)for(let X=0;X<2160;X++,p+=4){                  // the card's glow, dithered so it fades without steps
-  const qx=Math.max(Math.abs(X/2-540)-412,0),qy=Math.max(Math.abs(Y/2-605)-75,0),r=Math.max(Math.hypot(qx,qy)-38,0),e=.34*Math.exp(-r/26)+.30*Math.exp(-r*r/12000)+.10*Math.exp(-r/120),n=R()+R()-1;
+  const qx=Math.max(Math.abs(X/2-540)-412,0),qy=Math.max(Math.abs(Y/2-605)-75,0),r=Math.max(Math.hypot(qx,qy)-38,0),e=.10*Math.exp(-r/30)+.18*Math.exp(-r*r/12000)+.09*Math.exp(-r/120),n=R()+R()-1;
   d[p]=46*e+n+.5;d[p+1]=54*e+n+.5;d[p+2]=215*e+n+.5;d[p+3]=255}
 x.putImageData(im,0,0);x.scale(2,2);
 for(let j=0;j*g/2<1360;j++)for(let i=0;i*g<1100;i++){const X=i*g+(j%2)*g/2,Y=j*g/2;
