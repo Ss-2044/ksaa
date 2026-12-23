@@ -1,0 +1,80 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:TA;font-weight:500;src:url(../search/assets/tajawal-arabic-500-normal.woff2)}
+@font-face{font-family:TA;font-weight:700;src:url(../search/assets/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:TL5;font-weight:500;src:url(../search/assets/tajawal-latin-500-normal.woff2)}
+html,body{margin:0;background:#000}canvas{position:absolute;left:0;top:0;display:block}#lg{mix-blend-mode:lighten}
+</style><canvas id="gl" width="1080" height="1920"></canvas><canvas id="ui" width="1080" height="1920"></canvas><canvas id="lg" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+const W=1080,H=1920,CX=540,CY=960,F='TA,TL5',$=i=>document.getElementById(i),gl=$('gl').getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false}),ui=$('ui').getContext('2d'),lg=$('lg').getContext('2d');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},s5=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*x*(x*(6*x-15)+10)},out=(a,b,x)=>1-Math.pow(1-cl((x-a)/(b-a)),4),mix=(a,b,k)=>a+(b-a)*k;
+const BW=900,BH=128,RX=CX+BW/2-48,BX=CX-BW/2+BH/2,FS=44,CW=900,CH=236,CARDY=826,{TEXT,keys,PRESS}=TL;
+// ---------- background: halftone, glows and the pulse, computed in float and dithered
+const FS_=`#version 300 es
+precision highp float;out vec4 o;uniform float z,bar,barY,press,pulse,pa,card,cardY,seed,amb;
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){vec2 p=(vec2(gl_FragCoord.x,1920.-gl_FragCoord.y)-vec2(540.,960.))/z+vec2(540.,960.);
+  float db=max(rr(p-vec2(540.,barY),vec2(450.,64.),64.),0.),dc=max(rr(p-vec2(540.,cardY),vec2(450.,118.),40.),0.);
+  float w=26.+pulse*.16,e=bar*(.055*exp(-db/60.)+.03*exp(-db/200.));
+  e+=pa*(.30*exp(-pow((db-pulse)/w,2.))+.10*exp(-max(pulse-db,0.)/170.)*step(db,pulse));
+  e+=card*(.12*exp(-dc/30.)+.20*exp(-dc*dc/15000.)+.10*exp(-dc/150.));
+  vec3 c=vec3(.18,.21,.86)*e;
+  // 45-degree dot grid; dots swell where light falls
+  vec2 g=mat2(.7071,.7071,-.7071,.7071)*p/15.56,f=(fract(g)-.5)*15.56;float k=amb*(.30+.70*exp(-dot((p-vec2(540.,960.))/vec2(620.,900.),(p-vec2(540.,960.))/vec2(620.,900.))))+min(e*1.5,.6);
+  float r=.8+1.5*min(k,1.2);c+=mix(vec3(.45,.47,.60),vec3(.42,.48,1.),min(e*5.,1.))*smoothstep(r+.7,r-.7,length(f))*(.030*amb+.085*k*amb+.12*e);
+  vec2 q=gl_FragCoord.xy+seed*vec2(17.,43.);o=vec4(c+(h(q)+h(q+71.)-1.)/255.*step(.0004,c.b),1);}`;
+let P,logo,cardC,dots;
+function setup(){
+  P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,`#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}`],[gl.FRAGMENT_SHADER,FS_]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(P,h)}gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+}
+const text=(x,s,X,Y,size,w,col,al='right')=>{x.font=`${w} ${size}px ${F}`;x.direction=/[a-z]/.test(s)?'ltr':'rtl';x.textAlign=al;x.fillStyle=col;x.fillText(s,X,Y)};
+const box=(x,X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
+function bar(x,t,y){
+  const a=s5(...TL.BAR,t),L=CX-BW/2;x.save();x.globalAlpha*=a;
+  box(x,L,y-BH/2,BW,BH,BH/2);let g=x.createLinearGradient(0,y-BH/2,0,y+BH/2);g.addColorStop(0,'#0b0b10');g.addColorStop(1,'#050508');x.fillStyle=g;x.fill();
+  g=x.createLinearGradient(L,y-60,L+BW,y+60);[['#858a98',0],['#f1f3f8',.28],['#868b99',.55],['#dfe2ea',.8],['#7d8290',1]].forEach(([c,o])=>g.addColorStop(o,c));x.strokeStyle=g;x.lineWidth=2;x.stroke();
+  // search button, pressed once
+  const d=t-PRESS,pr=d<-.1?0:d<0?ss(-.1,0,d):1-out(0,.35,d),lit=ss(-.06,.04,d)*(1-.45*ss(.1,.9,d)),ready=.0+ss(keys.at(-1).t,keys.at(-1).t+.25,t);
+  x.save();x.translate(BX,y);x.scale(1-.11*pr,1-.11*pr);x.beginPath();x.arc(0,0,46,0,7);x.fillStyle='#15161f';x.fill();x.fillStyle=`rgba(62,74,240,${Math.min(1,.16*ready+.9*lit)})`;x.fill();
+  x.strokeStyle='#e6e9f2';x.lineWidth=4;x.lineCap='round';x.beginPath();x.arc(-3,-3,13.5,0,7);x.moveTo(7.2,7.2);x.lineTo(16.5,16.5);x.stroke();x.restore();
+  const n=keys.filter(k=>k.t<=t+1e-6).length,s=TEXT.slice(0,n);let X=RX;x.font=`500 ${FS}px ${F}`;
+  if(n){text(x,s,RX,y+FS*.31,FS,500,'#f2f4f9');X=RX-x.measureText(s).width-5}
+  const idle=n===0?t-.4:n===TEXT.length?t-keys.at(-1).t:0,on=n===0?idle>0&&(idle%.44)<.26||t>.98:(idle%.5)<.3||idle===0;
+  if(on&&t<PRESS){x.fillStyle='#8f9aff';x.fillRect(X-3,y-29,3.5,56)}
+  x.restore();
+}
+function drawCard(x,y){
+  const L=CX-CW/2,T=y-CH/2;box(x,L,T,CW,CH,40);x.fillStyle='#07070f';x.fill();const g=x.createRadialGradient(L+CW*.85,T,0,L+CW*.85,T,760);g.addColorStop(0,'#171a44');g.addColorStop(.5,'#0c0d24');g.addColorStop(1,'#07070f');x.fillStyle=g;x.fill();
+  x.strokeStyle='rgba(112,124,255,.62)';x.lineWidth=2;x.stroke();
+  text(x,'نيو كابتا',RX,y+4,82,700,'#f6f7fc');text(x,'وكالة دعاية وإعلان',RX,y+72,40,500,'#a9b2ff');
+}
+// halftone dissolve sweeping right to left: q 0..1 is the sweep; on=true grows the layer in, false shrinks it away
+function screen(x,q,on,X,Y,w,h){
+  const g=9;x.save();x.globalCompositeOperation='destination-in';x.beginPath();x.rect(-9,-9,1,1);
+  for(let j=0;j*g<h+g;j++)for(let i=0;i*g*2<w+2*g;i++){const px=X+i*g*2+(j%2)*g,py=Y+j*g,n=cl(1-(px-X)/w),l=ss(0,1,q*1.7-.7*n),r=(on?l:1-l)*g*1.12;if(r>.2){x.moveTo(px+r,py);x.arc(px,py,r,0,7)}}
+  x.fill();x.restore();
+}
+window.frameKey=t=>t>=TL.LOGO-1e-6?'hold':'t'+t;
+function render(T){
+  const t=Math.min(T,TL.LOGO),o=TL.OUT;
+  const zoom=mix(1,1.045,s5(.6,7.6,t)),y=mix(CY,520,s5(...TL.RISE,t)),gone=1-ss(o,o+.32,t);
+  const c=out(...TL.CARD,t),move=s5(o,o+.85,t),cy=mix(CARDY+130*(1-c),CY,move),ca=ss(TL.CARD[0],TL.CARD[0]+.3,t),kq=cl((t-o-.14)/.66),d=t-PRESS;
+  for(const[k,v]of Object.entries({z:zoom,bar:s5(...TL.BAR,t)*gone,barY:y,press:0,pulse:Math.max(0,d)*1250*(1-.22*cl(d)),pa:d<0?0:ss(0,.06,d)*Math.pow(1-cl(d/1.05),1.6),card:ca*(1+.30*Math.exp(-Math.max(0,t-TL.HIT-.12)*3.5)*ss(TL.HIT,TL.HIT+.14,t))*(1-s5(o+.15,o+.95,t)),cardY:cy,seed:Math.round(t*30),amb:s5(0,.8,t)}))gl.uniform1f(gl.getUniformLocation(P,k),v);
+  gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
+  const cam=x=>{x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,W,H);x.setTransform(zoom,0,0,zoom,CX-CX*zoom,CY-CY*zoom)};
+  cam(ui);
+  if(ca>0&&kq<1){ui.globalAlpha=ca;drawCard(ui,cy);ui.globalAlpha=1;if(kq>0)screen(ui,kq,false,60,cy-140,960,280)}
+  if(gone>0){ui.globalAlpha=gone;bar(ui,t,y);const a=ss(...TL.NOTE,t);ui.globalAlpha=gone*a;if(a>0)text(ui,'نتيجة واحدة فقط',RX,641+10*(1-a),36,500,'#c6cad4');ui.globalAlpha=1}
+  lg.setTransform(1,0,0,1,0,0);lg.clearRect(0,0,W,H);
+  const kl=cl((t-o-.30)/.66);if(kl>0){const s=780/958,w=1254*s;lg.globalAlpha=1;lg.imageSmoothingQuality='high';lg.drawImage(logo,CX-615*s,CY-680.5*s,w,w);if(kl<1)screen(lg,kl,true,60,CY-330,960,660);
+    lg.globalAlpha=ss(o+.55,o+.95,t);text(lg,'neocapta.com',CX,1376,64,500,'#e4e7f0','center');lg.globalAlpha=1}
+}
+window.ready=(async()=>{
+  logo=new Image();logo.src='../five-million/assets/neo-capta-logo.jpg';await logo.decode();
+  await Promise.all([document.fonts.load('500 50px TA','فكرة'),document.fonts.load('700 50px TA','فكرة'),document.fonts.load('500 50px TL5','5n.')]);
+  setup();ui.font=`500 ${FS}px ${F}`;ui.direction='rtl';return'query width '+ui.measureText(TEXT).width+' of '+(RX-BX-46);
+})();
+</script>
