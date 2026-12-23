@@ -1,0 +1,119 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Num;src:url(assets/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:TajA;src:url(assets/tajawal-500-la.woff2)}
+@font-face{font-family:TajB;src:url(assets/tajawal-500-ar.woff2)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style><canvas id="c" width="1080" height="1920"></canvas>
+<script src="timeline.js"></script>
+<script>
+const W=1080,H=1920,CX=540,CY=960,cv=document.getElementById('c'),g=cv.getContext('2d');
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
+const AR='TajA,TajB',logo=new Image();
+const CW=108,CH=264,GAP=7,COMMA=38,FS=232,STEP=64*Math.PI/180,R=212;
+const TOTAL=7*CW+4*GAP+2*COMMA,X0=CX-TOTAL/2;
+const cells=[],commas=[];{let x=X0;for(let i=0;i<7;i++){cells.push(x);x+=CW;if(i===0||i===3){commas.push(x+COMMA/2);x+=COMMA}else x+=GAP}}
+let sprites=[],commaS,capH;
+
+function glyph(ch,w,h){                       // silver face, indigo rim along the upper-left edge
+  const [c,x]=mk(w,h),[f,y]=mk(w,h);
+  for(const q of[x,y]){q.font=`${FS}px Num`;q.textAlign='center';q.textBaseline='alphabetic'}
+  const b=h/2+capH/2;
+  const gr=y.createLinearGradient(0,b-capH,0,b);
+  gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,'#e3e6ee');gr.addColorStop(.52,'#c3c8d4');gr.addColorStop(1,'#eef0f6');
+  y.fillStyle=gr;y.fillText(ch,w/2,b);
+  y.globalCompositeOperation='destination-in';y.fillText(ch,w/2+2.5,b+2.5);
+  x.fillStyle='#5f6cff';x.fillText(ch,w/2,b);x.drawImage(f,0,0);return c;
+}
+// Background: float light field, dithered to 8 bit so dark gradients do not band.
+const px=g.createImageData(W,H),buf=px.data,dot=new Float32Array(W*H),noise=new Float32Array(W*H),dist=new Float32Array(W*H),halo=new Float32Array(W*H);
+{let s=12345;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,P=15;
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+  const row=Math.floor(y/P),ox=row&1?P/2:0,dx=((x+ox)%P)-P/2+.5,dy=(y%P)-P/2+.5;
+  dot[i]=cl(2.6-Math.hypot(dx,dy));noise[i]=r()+r()-1;
+  const X=x-CX,Y=y-CY;dist[i]=Math.hypot(X,Y);
+  halo[i]=Math.exp(-((X/430)**2+(Y/210)**2));
+ }}
+function background(t){
+  const on=1-ss(8,8.7,t),h=t-TL.HIT,wave=h>0,rad=h*1250,wd=130+h*170,amp=wave?Math.exp(-h*.95)*(1-ss(8.1,8.9,t)):0;
+  const bloom=wave?Math.exp(-h*2)*(1-ss(8,8.7,t)):0;
+  const wm=wave?10*(1-ss(8,8.7,t)):0;
+  for(let i=0,j=0;i<dot.length;i++,j+=4){
+    let l=halo[i]*.045*on,d=.045*(.45+.55*Math.exp(-dist[i]*dist[i]/500000));
+    if(wave&&amp>.002){
+      const u=(dist[i]-rad)/wd,q=u>0?Math.exp(-u*u*3):Math.exp(-u*u*.55);
+      const e=amp*q*(1-cl(dist[i]/1500));l+=e*.36+bloom*.22*Math.exp(-dist[i]*dist[i]/120000);d+=e*.75;
+    }
+    const n=noise[i]*Math.min(1,l*200),m=dot[i]*d;
+    buf[j]=l*(92+wm)+m*(105+wm)+n;buf[j+1]=l*78+m*(108-wm*.2)+n;buf[j+2]=l*255+m*190+n;buf[j+3]=255;
+  }
+  g.putImageData(px,0,0);
+}
+const [L,lx]=mk(W,H),[D,dx]=mk(CW,CH),[M,mx]=mk(W,H),[G,gx]=mk(W,H);
+function wheelDraw(i,t){
+  const k=6-i,x=cells[i],y=CY-CH/2,sh=1/60,p0=TL.wheel(k,t),p1=TL.wheel(k,t+sh),sp=Math.abs(p1-p0);
+  const n=sp<.004?1:Math.min(48,Math.max(8,Math.ceil(sp*24)));
+  dx.globalCompositeOperation='source-over';dx.clearRect(0,0,CW,CH);dx.fillStyle='#000';dx.fillRect(0,0,CW,CH);
+  dx.globalCompositeOperation='lighter';
+  for(let s=0;s<n;s++){
+    const p=n===1?p0:TL.wheel(k,t+sh*(s+.5)/n),b=Math.floor(p);
+    for(let q=b-1;q<=b+2;q++){
+      const a=(p-q)*STEP;if(Math.abs(a)>1.45)continue;
+      const c=Math.cos(a);dx.globalAlpha=Math.min(1,(n>1?1.12:1)/n)*Math.pow(c,.6);
+      const hh=CH*c;dx.drawImage(sprites[((q%10)+10)%10],0,CH/2-R*Math.sin(a)-hh/2,CW,hh);
+    }
+  }
+  dx.globalAlpha=1;
+  // drum face + curvature shading
+  let gr=dx.createLinearGradient(0,0,0,CH);
+  gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.5,'rgba(17,18,25,1)');gr.addColorStop(1,'rgba(0,0,0,0)');
+  dx.fillStyle=gr;dx.fillRect(0,0,CW,CH);
+  dx.globalCompositeOperation='source-over';
+  gr=dx.createLinearGradient(0,0,0,CH);
+  gr.addColorStop(0,'rgba(0,0,0,.96)');gr.addColorStop(.19,'rgba(0,0,0,.12)');gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(.7,'rgba(0,0,0,0)');gr.addColorStop(.81,'rgba(0,0,0,.12)');gr.addColorStop(1,'rgba(0,0,0,.96)');
+  dx.fillStyle=gr;dx.fillRect(0,0,CW,CH);
+  lx.save();lx.beginPath();lx.roundRect(x,y,CW,CH,9);lx.clip();lx.drawImage(D,x,y);lx.restore();
+  // indigo rim
+  gr=lx.createLinearGradient(0,y,0,y+CH);const f=1+1.1*Math.exp(-Math.max(0,t-TL.HIT)*2.2)*(t>=TL.HIT);
+  gr.addColorStop(0,`rgba(98,110,255,${Math.min(1,.62*f)})`);gr.addColorStop(.22,`rgba(80,92,235,${.16*f})`);gr.addColorStop(.75,`rgba(80,92,235,${.09*f})`);gr.addColorStop(1,`rgba(80,92,235,${.32*f})`);
+  lx.strokeStyle=gr;lx.lineWidth=1.5;lx.beginPath();lx.roundRect(x+.75,y+.75,CW-1.5,CH-1.5,8.5);lx.stroke();
+}
+function dots(t,a,b,grow){                    // halftone mask; fully solid / fully empty at the ends
+  const P=15,sp=.45;mx.clearRect(0,0,W,H);mx.fillStyle='#fff';mx.beginPath();
+  for(let r=36;r<92;r++)for(let c=-1;c<=W/P+1;c++){
+    const x=c*P+(r&1?0:P/2),y=r*P+P/2,u=cl(Math.hypot(x-CX,y-CY)/560);
+    let p=ss(a+(b-a)*sp*u,a+(b-a)*(sp*u+1-sp),t);if(!grow)p=1-p;
+    if(p<=0)continue;const q=p*P*.8;mx.moveTo(x+q,y);mx.arc(x,y,q,0,7);
+  }mx.fill();
+}
+function render(t){
+  background(t);
+  if(t<8.6){
+    lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);
+    for(let i=0;i<7;i++)wheelDraw(i,t);
+    for(const x of commas)lx.drawImage(commaS,x-commaS.width/2,CY-CH/2);
+    lx.direction='rtl';lx.textAlign='center';lx.textBaseline='alphabetic';
+    lx.globalAlpha=1-ss(8,8.25,t);lx.font=`50px ${AR}`;lx.fillStyle='#a9afc0';lx.fillText('مشاهدة',CX,CY+228);
+    const a=ss(4,4.75,t)*(1-ss(6.1,6.85,t));
+    if(a>0){lx.globalAlpha=a;lx.font=`88px ${AR}`;lx.fillStyle='#eef0f7';lx.fillText('كنا ننتظرك.',CX,CY-232)}
+    lx.globalAlpha=1;
+    if(t>8){dots(t,8,8.55,false);lx.globalCompositeOperation='destination-in';lx.drawImage(M,0,0)}
+    g.drawImage(L,0,0);
+  }
+  if(t>8.2){                                  // supplied logo pixels, uniformly scaled, centred on artwork bounds
+    const s=780/958,w=1254*s;gx.globalCompositeOperation='source-over';gx.clearRect(0,0,W,H);
+    gx.imageSmoothingQuality='high';gx.drawImage(logo,CX-615*s,CY-680.5*s,w,w);
+    if(t<8.9){dots(t,8.2,8.85,true);gx.globalCompositeOperation='destination-in';gx.drawImage(M,0,0)}
+    g.globalCompositeOperation='lighten';g.drawImage(G,0,0);g.globalCompositeOperation='source-over';
+  }
+}
+window.ready=(async()=>{
+  logo.src='assets/neo-capta-logo.jpg';await logo.decode();
+  await Promise.all([document.fonts.load('50px Num','0123456789,'),document.fonts.load('50px TajA','مشاهدة'),document.fonts.load('50px TajB','.')]);
+  g.font=`${FS}px Num`;capH=g.measureText('0').actualBoundingBoxAscent;
+  sprites=[...'0123456789'].map(d=>glyph(d,CW,CH));commaS=glyph(',',60,CH+40);
+  {const [c,x]=mk(60,CH+40);x.drawImage(commaS,0,-20);commaS=c}
+  return {capH,w:g.measureText('0').width,TOTAL};
+})();
+</script>
