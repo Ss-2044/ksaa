@@ -1,11 +1,11 @@
 // node render.js out.mp4 [audio.wav]      full film
 // node render.js --times 0,1.5,3 outDir   stills
 const {chromium}=require('playwright'),{spawn}=require('child_process'),path=require('path'),os=require('os'),fs=require('fs');
-const TL=require('./timeline.js');
+const DIR=process.env.AD_DIR||__dirname,TL=require(path.join(DIR,'timeline.js'));
 const open=async()=>{
   const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
   p.on('pageerror',e=>{console.error(e);process.exit(1)});
-  await p.goto('file://'+path.resolve(__dirname,'ad.html'));await p.evaluate(()=>window.ready);
+  await p.goto('file://'+path.resolve(DIR,'ad.html'));await p.evaluate(()=>window.ready);
   return{b,shot:async(t,f)=>{await p.evaluate(t=>render(t),t);await p.screenshot({type:'png',path:f})}};
 };
 (async()=>{
@@ -15,7 +15,7 @@ const open=async()=>{
     return b.close();
   }
   // Every frame is a pure function of time, so frames are shared out between browsers.
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'five-million-')),total=TL.DUR*TL.FPS;let next=0;
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ad-frames-')),total=TL.DUR*TL.FPS;let next=0;
   await Promise.all(Array.from({length:Math.min(4,os.cpus().length)},async()=>{
     const{b,shot}=await open();
     while(next<total){const i=next++;await shot(i/TL.FPS,path.join(dir,String(i).padStart(4,'0')+'.png'))}
