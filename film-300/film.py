@@ -61,22 +61,24 @@ def sc2(t): # lateral move; the near wall slides in front of the courtyard (true
 def sc3(t): # along the brickwork, then one continuous widening to the skyline and the number
     a=seg(t,9.0,14.5); b=.5*seg(t,12.2,21.8)+.5*seg(t,12.8,20.4); w=lerp(1270,2050,b); bot=lerp(2560,2690,b)
     cx=lerp(lerp(2150,1530,a),1826,b); cy=EC+bot-w*8/9; im=cam(C,cx,cy,w)
-    o=seg(t,15.0,17.6)*.97
+    o=seg(t,16.7,18.9)*.97
     if o>0:
         m=cam(Cn,cx,cy,w); im=mix(im,np.full_like(im,(226,243,252)),cv2.convertScaleAbs(m,alpha=o))
     return im
 SAND=hx("EBDFC9"); yy=(np.arange(H,dtype=np.float32)/U)[:,None]
-low=np.repeat(u8(ss(1180,1740,yy)),W,1); sand=np.full((H,W,3),SAND,np.uint8)
-emb=rgba("../poster-300/logo-cut.png",h=round(930*U)); l1=rgba("t_line1.png"); l2=rgba("t_line2.png")
+low=np.repeat(u8(ss(1010,1540,yy)),W,1); sand=np.full((H,W,3),SAND,np.uint8)
+emb=rgba("../poster-300/logo-cut.png",h=round(860*U)); l1=rgba("t_line1.png"); l2=rgba("t_line2.png"); neo=rgba("neo-brown.png",w=round(270*U))
 if U!=1: l1,l2=[cv2.resize(q,None,fx=U,fy=U,interpolation=cv2.INTER_AREA) for q in(l1,l2)]
 def put(im,q,yc,o):
     h,w=q.shape[:2]; x,y=(W-w)//2,round(yc*U)-h//2; r=im[y:y+h,x:x+w].astype(np.float32); im[y:y+h,x:x+w]=(r*(1-q[...,3:]/255*o)+q[...,:3]*o+.5).clip(0,255).astype(np.uint8)
 def sc4(t): # settle
     k=seg(t,17.5,29.0); w=lerp(2330,2500,k); im=cam(A,1450,EA+lerp(300,330,k)+w*8/9-lerp(130,150,k),w); im=mix(im,sand,low)
-    o=seg(t,22.2,24.4)
-    if o: put(im,emb,2250,o)
+    o=seg(t,21.7,23.4)
+    if o: put(im,emb,1985,o)
+    o=seg(t,26.6,28.2)
+    if o: put(im,neo,3145,o)
     if STATEMENT:
-        for q,y,a in((l1,2985,25.4),(l2,3160,26.5)):
+        for q,y,a in((l1,2620,22.9),(l2,2800,25.0)):
             o=seg(t,a,a+1.7)
             if o: put(im,q,y,o)
     return im
@@ -104,8 +106,8 @@ if __name__=="__main__":
     else:
         cuts=[0,110,220,330,440,550,660,750,825,900]
         jobs=[(n,a,b) for n,(a,b) in enumerate(zip(cuts,cuts[1:]))]; base=[x[5:] for x in sys.argv if x.startswith("from=")]
-        if base: jobs=jobs[7:]                       # text-free ending: everything before 25 s is identical, reuse it
+        if base: jobs=jobs[4:]                       # re-render only from 14.7 s, the opening shots are unchanged
         with Pool(4) as po: P=po.map(part,jobs,chunksize=1)
-        if base: P=[f"{base[0]}.{n}.mp4" for n in range(7)]+P
+        if base: P=[f"{base[0]}.{n}.mp4" for n in range(4)]+P
         open(OUT+".txt","w").write("".join(f"file '{p}'\n" for p in P))
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",OUT+".txt","-i","music.wav","-c:v","copy","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",OUT],check=True)
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",OUT+".txt","-i","mix.wav","-c:v","copy","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",OUT],check=True)

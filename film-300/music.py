@@ -42,7 +42,7 @@ tt=np.arange(N)/SR; x*=10**(np.interp(tt,[0,3.7,6,12,14,20,23.5,25.6,26.3,30],[8
 # wind: slow, low band noise, fades as the orchestra rises
 r=np.random.default_rng(1727); t=np.arange(N)/SR; w=np.stack([signal.sosfilt(signal.butter(2,[110,520],"band",fs=SR,output="sos"),r.normal(size=N)) for _ in"lr"],1); w/=w.std()
 g=.55+.45*np.sin(2*np.pi*t/7.3+.6)*np.sin(2*np.pi*t/11.9); x+=w*(g*np.interp(t,[0,1.5,13,22,30],[0,.022,.016,.007,.004]))[:,None]
-x*=np.interp(t,[0,.8,28.6,29.95,30],[0,1,1,0,0])[:,None]; x=np.tanh(x*1.05)
+x*=np.interp(t,[0,.8,28.8,29.95,30],[0,1,1,0,0])[:,None]; x=np.tanh(x*1.05)
 x=x/np.abs(x).max()*.84
 with wave.open(OUT,"wb") as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x*32767).astype("<i2").tobytes())
 print("peak",np.abs(x).max()); print("rms dB per 3.75s bar",[round(20*np.log10(x[int(i*3.75*SR):int((i+1)*3.75*SR)].std()+1e-9),1) for i in range(8)])
