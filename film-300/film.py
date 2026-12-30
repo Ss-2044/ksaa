@@ -72,11 +72,9 @@ if U!=1: l1,l2=[cv2.resize(q,None,fx=U,fy=U,interpolation=cv2.INTER_AREA) for q 
 def put(im,q,yc,o):
     h,w=q.shape[:2]; x,y=(W-w)//2,round(yc*U)-h//2; r=im[y:y+h,x:x+w].astype(np.float32); im[y:y+h,x:x+w]=(r*(1-q[...,3:]/255*o)+q[...,:3]*o+.5).clip(0,255).astype(np.uint8)
 def sc4(t): # settle
-    k=seg(t,17.5,29.0); w=lerp(2330,2500,k); im=cam(A,1450,EA+lerp(300,330,k)+w*8/9-lerp(130,150,k),w); im=mix(im,sand,low)
+    k=seg(t,17.5,29.0); w=lerp(2330,2500,k); im=cam(A,1335,EA+lerp(300,330,k)+w*8/9-lerp(130,150,k),w); im=mix(im,sand,low)
     o=seg(t,21.7,23.4)
     if o: put(im,emb,1985,o)
-    o=seg(t,26.6,28.2)
-    if o: put(im,neo,3145,o)
     if STATEMENT:
         for q,y,a in((l1,2620,22.9),(l2,2800,25.0)):
             o=seg(t,a,a+1.7)
@@ -95,6 +93,8 @@ def frame(i):
     v=1-seg(t,20.9,23); 
     im=cv2.multiply(im,(vig*v+(1-v)),dtype=cv2.CV_8U) if v>0 else im
     a,b=np.random.default_rng(i).integers(0,64,2); s=np.s_[a:a+H,b:b+W]; im=cv2.subtract(cv2.add(im,gp[s]),gn[s])
+    h,w=neo.shape[:2]; x,y=round(130*U),round(300*U); r=im[y:y+h,x:x+w].astype(np.float32); o=.92*seg(t,1.4,3.2)   # quiet corner mark, whole film
+    im[y:y+h,x:x+w]=(r*(1-neo[...,3:]/255*o)+neo[...,:3]*o+.5).clip(0,255).astype(np.uint8)
     f=seg(t,.15,2.4); return im if f>=1 else cv2.convertScaleAbs(im,alpha=f)
 def part(a):
     n,i,j=a; o=f"{OUT}.{n}.mp4"
@@ -110,4 +110,4 @@ if __name__=="__main__":
         with Pool(4) as po: P=po.map(part,jobs,chunksize=1)
         if base: P=[f"{base[0]}.{n}.mp4" for n in range(4)]+P
         open(OUT+".txt","w").write("".join(f"file '{p}'\n" for p in P))
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",OUT+".txt","-i","mix.wav","-c:v","copy","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",OUT],check=True)
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",OUT+".txt","-i","music.wav","-c:v","copy","-c:a","aac","-b:a","256k","-shortest","-movflags","+faststart",OUT],check=True)
